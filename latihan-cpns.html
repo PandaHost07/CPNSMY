@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CPNS HOTS Lab 2026 — Latihan SKD Mandiri</title>
-  <meta name="description" content="Latihan mandiri SKD CPNS 2026: 125 soal HOTS orisinal (TWK 30, TIU 50, TKP 45), petunjuk cari pola tiap soal, riwayat latihan persisten, SOP Rumus Pasti TIU, roadmap 6 minggu, simulasi CAT 110 soal/100 menit, sumber resmi BKN, import JSON.">
+  <meta name="description" content="Latihan mandiri SKD CPNS 2026: 125 soal HOTS orisinal (TWK 30, TIU 50, TKP 45), petunjuk cari pola tiap soal, riwayat latihan persisten, peta cari jawaban, ulangi soal salah, SOP Rumus Pasti TIU, roadmap 6 minggu, simulasi CAT 110 soal/100 menit, sumber resmi BKN, import JSON.">
   <meta name="theme-color" content="#070b14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235eead4'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' text-anchor='middle' fill='%23041018' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E">
   <style>
+
 
 
 
@@ -1246,6 +1247,35 @@ body.modal-open { overflow: hidden; }
 .history-count-note { color: var(--dim); font-size: 11.5px; text-align: center; margin: 12px 0 0; }
 .history-filters { margin-top: 16px; }
 
+
+/* ============================ Peta Cari Jawaban ============================ */
+.peta-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.peta-step { padding: 14px 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025); }
+.peta-step-no { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 8px; background: rgba(94, 234, 212, .14); color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 800; }
+.peta-step strong { display: block; margin-top: 7px; color: var(--text); font-size: 12px; }
+.peta-step p { margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+.peta-group { margin-top: 32px; }
+.peta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.peta-card { display: flex; flex-direction: column; gap: 4px; padding: 15px 16px 14px; border-radius: 16px; }
+.peta-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; margin-bottom: 2px; }
+.peta-card-head h3 { flex-basis: 100%; margin: 0; font-size: 16.5px; line-height: 1.25; }
+.peta-tag { display: inline-block; padding: 3px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); background: rgba(94, 234, 212, .05); font-size: 9px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.peta-group-twk .peta-tag { color: var(--twk); border-color: rgba(251, 113, 133, .28); background: rgba(251, 113, 133, .06); }
+.peta-group-tiu .peta-tag { color: var(--tiu); border-color: rgba(129, 140, 248, .32); background: rgba(129, 140, 248, .08); }
+.peta-group-tkp .peta-tag { color: var(--tkp); border-color: rgba(45, 212, 191, .28); background: rgba(45, 212, 191, .06); }
+.peta-row { margin-top: 7px; }
+.peta-label { display: block; color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.peta-row p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.peta-card-foot { margin-top: auto; padding-top: 11px; }
+@media (max-width: 900px) {
+  .peta-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .peta-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .peta-steps { grid-template-columns: 1fr; }
+  .peta-card { padding: 14px; }
+}
+
 @media (max-width: 1080px) {
   .week-list { grid-template-columns: 1fr; }
   .sim-layout { grid-template-columns: 1fr; }
@@ -1256,7 +1286,7 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 1200px) {
   .brand { display: none; }
   .topbar-inner { padding: 9px 14px; gap: 0; }
-  .tabs { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+  .tabs { width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
   .tab-btn {
     flex-direction: column;
     justify-content: center;
@@ -1382,6 +1412,7 @@ body.modal-open { overflow: hidden; }
   
   
   
+  
   </style>
 </head>
 <body>
@@ -1394,6 +1425,7 @@ body.modal-open { overflow: hidden; }
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+
 
 
 
@@ -3333,6 +3365,199 @@ BANK.forEach(function (q) {
   if (q.subtes !== 'TIU' && !q.cariPola && CARI_BACA_TOPIK[q.topic]) q.cariPola = CARI_BACA_TOPIK[q.topic];
 });
 
+const PETA_CARI = {
+  steps: [
+    { time: '0–3 dtk', text: 'Baca kalimat pertanyaan di akhir soal. Tentukan ini jenis soal apa.' },
+    { time: '3–15 dtk', text: 'Langsung pakai satu kunci dari kartu di bawah. Jangan mencoba semua rumus.' },
+    { time: '15–25 dtk', text: 'Cocokkan pilihan, lalu coret 2–3 opsi yang jelas salah.' },
+    { time: 'Lewat 30–60 dtk', text: 'Belum ketemu? Tandai, pilih sementara, lanjut. Kembali saat review.' }
+  ],
+  groups: [
+    {
+      id: 'twk', name: 'TWK', title: 'TWK — nilai, logika, dan bahasa',
+      target: 'target ±20–40 detik per soal',
+      intro: 'Baca kalimat tanya dulu. Cari dua kata kunci, lalu cocokkan dengan sikap atau nilai yang paling tepat.',
+      items: [
+        {
+          title: 'Pancasila', sub: 'Empat Konsensus',
+          first: 'Dua tindakan utama tokoh dalam kasus.',
+          where: 'Perbuatan atau kebijakan tokoh di dalam kalimat soal.',
+          how: 'Cocokkan dengan sila: musyawarah → sila 4, menolong yang lemah → sila 2, persatuan → sila 3, keadilan sosial → sila 5. Pilih pasangan yang cocok dua-duanya.',
+          filter: 'twk-pilar'
+        },
+        {
+          title: 'UUD 1945', sub: 'Empat Konsensus',
+          first: 'Objek yang diuji dan lembaga yang menguji.',
+          where: 'Kata “menguji”, “peraturan”, atau “kewenangan”.',
+          how: 'UU lawan UUD → MK. Perda lawan UU → MA. Hafalkan pasangan lembaga + kewenangan, bukan pasal panjang.',
+          filter: 'twk-pilar'
+        },
+        {
+          title: 'NKRI & Bhinneka Tunggal Ika', sub: 'Empat Konsensus',
+          first: 'Konflik dan usulan penyelesaiannya.',
+          where: 'Opsi berisi sikap: dialog, melarang, membubarkan, membiarkan.',
+          how: 'Pilih dialog, menghormati, dan melibatkan. Coret opsi melarang, membubarkan, memindahkan diam-diam, atau membiarkan.',
+          filter: 'twk-pilar'
+        },
+        {
+          title: 'Nasionalisme', sub: 'Sikap ASN',
+          first: 'Tindakan yang mengutamakan kepentingan bersama.',
+          where: 'Kata kunci kebencian, simbol bangsa, persatuan.',
+          how: 'Pilih yang tidak menyebarkan kebencian, tidak merendahkan suku/agama, dan menjaga persatuan.',
+          filter: 'twk-nasional'
+        },
+        {
+          title: 'Integritas', sub: 'Sikap ASN',
+          first: 'Ada kesempatan curang, gratifikasi, atau konflik kepentingan?',
+          where: 'Tindakan tokoh saat tidak ada yang mengawasi.',
+          how: 'Pilih yang jujur, transparan, dan berani melapor meski tidak diawasi.',
+          filter: 'twk-nasional'
+        },
+        {
+          title: 'Bela Negara', sub: 'Sikap ASN',
+          first: 'Ancaman atau profesi tokoh.',
+          where: 'Tindakan nyata di kehidupan sehari-hari atau pekerjaan.',
+          how: 'Pilih kontribusi sesuai profesi: bekerja baik, taat hukum, tidak menyebar hoaks. Bela negara tidak harus militer.',
+          filter: 'twk-nasional'
+        },
+        {
+          title: 'Bahasa Indonesia', sub: 'Bahasa',
+          first: 'Pertanyaan terakhir: gagasan utama, simpulan, kalimat efektif, atau kata baku?',
+          where: 'Kalimat awal/akhir paragraf; kata berulang/ejaan; kata baku.',
+          how: 'Gagasan utama → baca awal dan akhir paragraf. Kalimat efektif → coret pilihan bertele-tele atau berulang. Kata baku → praktik, nasihat, risiko, izin, apotek, kualitas.',
+          filter: 'twk-bahasa'
+        }
+      ]
+    },
+    {
+      id: 'tiu', name: 'TIU', title: 'TIU — angka, logika, dan gambar',
+      target: 'target ±20–30 detik untuk tipe cepat; analitis/figural 45–60 detik',
+      intro: 'Baca bentuk soalnya dulu. Pilih satu rutinitas, bukan semua rumus sekaligus.',
+      items: [
+        {
+          title: 'Deret Angka', sub: 'Numerik',
+          first: 'Naik/turun/lompat dan jarak antarsuku.',
+          where: 'Di antara dua angka yang bersebelahan.',
+          how: 'Hitung selisih. Tetap → +/− tetap. Berubah → selisih tingkat dua. Naik-turun → pecah ganjil–genap. Naik cepat → cek ×2±n. Uji ke semua suku.',
+          filter: 'tiu-deret'
+        },
+        {
+          title: 'Berhitung', sub: 'Numerik',
+          first: 'Persen, pecahan, desimal, kurung, operasi campuran.',
+          where: 'Di angka dan urutan operasinya.',
+          how: 'Ubah persen ke pecahan; kerjakan kurung → ×/÷ → +/−; coret angka yang sama; cek angka terakhir pilihan jawaban.',
+          filter: 'tiu-hitung'
+        },
+        {
+          title: 'Perbandingan Kuantitatif', sub: 'Numerik',
+          first: 'Ada x dan y, atau dua–tiga data.',
+          where: 'Hubungan antara x dan y, atau data yang ditanyakan.',
+          how: 'Samakan bentuknya, lalu coret faktor yang sama. Ingat: jumlah = rata-rata × banyak data.',
+          filter: 'tiu-perbandingan'
+        },
+        {
+          title: 'Soal Cerita', sub: 'Numerik',
+          first: 'Satuan, kata “sisa”, “bersama”, “selama”, “diskon”, dan yang ditanya.',
+          where: 'Hubungan antarbesaran di dalam cerita.',
+          how: 'Tandai yang ditanya → samakan satuan → tulis satu rumus. Kerja bersama = jumlahkan kecepatannya.',
+          filter: 'tiu-hitung'
+        },
+        {
+          title: 'Silogisme', sub: 'Verbal',
+          first: 'Semua, sebagian, tidak ada, jika…maka, hanya jika.',
+          where: 'Kata kunci di premis, bukan di pilihan jawaban.',
+          how: 'Gambar himpunan mini. “Sebagian” tidak boleh jadi “semua”. “Jika p maka q” tidak boleh dibalik.',
+          filter: 'tiu-silogisme'
+        },
+        {
+          title: 'Penalaran Induktif', sub: 'Verbal',
+          first: 'Data, tren, sampel, kalimat “paling berpeluang”.',
+          where: 'Irama data atau arah tren.',
+          how: 'Buang pilihan yang memakai “pasti/selalu”. Pilih kesimpulan paling dekat dengan data.',
+          filter: 'tiu-induktif'
+        },
+        {
+          title: 'Penalaran Analitis', sub: 'Verbal',
+          first: 'Orang/tempat/urutan + syarat “sebelah”, “tepat setelah”, “di ujung”.',
+          where: 'Semua syarat di soal — harus digambar.',
+          how: 'Gambar kursi atau tabel. Isi syarat paling pasti dulu, lalu coret posisi yang dilarang. Cek dua kemungkinan.',
+          filter: 'tiu-silogisme'
+        },
+        {
+          title: 'Figural Serial', sub: 'Figural',
+          first: 'Satu elemen yang berubah: panah, siku, titik, sisi, isi.',
+          where: 'Bandingkan frame 1 → 2 → 3.',
+          how: 'Cek putaran 45°/90°, cermin, jumlah sisi/titik, isi kosong–terisi. Kalau berganti-ganti, pisahkan ganjil–genap.',
+          filter: 'tiu-figural'
+        },
+        {
+          title: 'Figural Analogi', sub: 'Figural',
+          first: 'Hubungan A : B, lalu C : ?',
+          where: 'Perubahan dari A ke B.',
+          how: 'Tulis perubahan dalam satu kalimat lalu terapkan ke C. Kalau dua atribut berubah, jawaban harus cocok dua-duanya.',
+          filter: 'tiu-figural'
+        },
+        {
+          title: 'Penalaran Matriks', sub: 'Figural',
+          first: 'Baris yang sudah punya dua gambar.',
+          where: 'Baris dulu, lalu kolom.',
+          how: 'Pisahkan bentuk luar, bentuk dalam, dan isi. Coret pilihan yang salah satu bagiannya sudah salah.',
+          filter: 'tiu-figural'
+        }
+      ]
+    },
+    {
+      id: 'tkp', name: 'TKP', title: 'TKP — pilih sikap paling profesional',
+      target: 'target ±15–25 detik per soal',
+      intro: 'TKP tidak punya benar–salah mutlak; semua opsi bernilai 1–5. Pilih yang paling profesional: proaktif, empati, solutif, prosedur, kolaborasi.',
+      items: [
+        {
+          title: 'Pelayanan Publik', sub: 'Aspek TKP',
+          first: 'Keluhan atau kebutuhan warga.',
+          where: 'Kata kerja di tiap opsi: menunggu, menghubungi, melayani.',
+          how: 'Pilih ramah + mendengar + memberi solusi + tetap prosedural.',
+          filter: 'tkp-skor5'
+        },
+        {
+          title: 'Jejaring Kerja', sub: 'Aspek TKP',
+          first: 'Butuh data atau bantuan unit lain.',
+          where: 'Cara tokoh berkoordinasi.',
+          how: 'Pilih yang menghubungi langsung, menjelaskan kebutuhan, dan menawarkan bantuan.',
+          filter: 'tkp-skor5'
+        },
+        {
+          title: 'Sosial Budaya', sub: 'Aspek TKP',
+          first: 'Perbedaan adat, keyakinan, atau kebiasaan.',
+          where: 'Sikap tokoh terhadap perbedaan.',
+          how: 'Pilih dialog, menghormati, tidak memaksa, tidak stereotip.',
+          filter: 'tkp-skor5'
+        },
+        {
+          title: 'Adaptasi TIK', sub: 'Aspek TKP',
+          first: 'Sistem/aplikasi baru atau masalah digital.',
+          where: 'Sikap terhadap teknologi dan data pribadi.',
+          how: 'Pilih mau belajar, memeriksa data, menjaga privasi. Jangan menolak atau asal pakai.',
+          filter: 'tkp-tik'
+        },
+        {
+          title: 'Profesionalisme', sub: 'Aspek TKP',
+          first: 'Kesalahan, tenggat, atau prioritas kerja.',
+          where: 'Tanggung jawab dan komunikasi tokoh.',
+          how: 'Pilih yang bertanggung jawab, komunikatif, memperbaiki, dan mengakui kesalahan.',
+          filter: 'tkp-skor5'
+        },
+        {
+          title: 'Antiradikalisme', sub: 'Aspek TKP',
+          first: 'Ajakan kekerasan, intoleransi, atau hoaks.',
+          where: 'Tindakan terhadap ajakan atau penyebarannya.',
+          how: 'Pilih menolak, tidak menyebarkan, lalu mengingatkan atau melapor.',
+          filter: 'tkp-skor5'
+        }
+      ]
+    }
+  ]
+};
+
 const ROADMAP = [
   {
     week: 1, title: 'Fondasi & Diagnostik', focus: 'TWK pilar negara • TIU numerik dasar',
@@ -4030,6 +4255,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     { id: 'simulasi', label: 'Simulasi CAT', short: 'Simulasi', icon: 'timer' },
     { id: 'pola', label: 'Pola & Trik', short: 'Pola & Trik', icon: 'book' },
     { id: 'sop', label: 'SOP TIU', short: 'SOP TIU', icon: 'spark' },
+    { id: 'peta', label: 'Peta Cari Jawaban', short: 'Peta', icon: 'map' },
     { id: 'riwayat', label: 'Riwayat', short: 'Riwayat', icon: 'history' }
   ];
 
@@ -4039,10 +4265,12 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     timer: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M6 19h12v3H6a2 2 0 0 1 0-3z"/></svg>',
     spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7L12 2z"/></svg>',
-    history: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>'
+    history: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>',
+    map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>'
   };
 
   const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+  const RIWAYAT_SALAH_FILTER = { id: 'riwayat-salah', label: 'Ulangi Soal Riwayat Salah' };
 
   function defaultState() {
     return {
@@ -4360,15 +4588,32 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
   }
 
   function findFilter(id) {
+    if (id === 'riwayat-salah') return RIWAYAT_SALAH_FILTER;
     return DRILL_FILTERS.find(function (f) { return f.id === id; }) || null;
+  }
+
+  function wrongHistoryQuestions() {
+    const bank = getBank();
+    const byId = {};
+    bank.forEach(function (q) { byId[q.id] = q; });
+    const seen = new Set();
+    const out = [];
+    (state.history || []).forEach(function (h) {
+      if (!h || seen.has(h.qid)) return;
+      seen.add(h.qid);
+      if (!h.correct && byId[h.qid]) out.push(byId[h.qid]);
+    });
+    return out;
   }
 
   function countForFilter(id) {
     if (id === 'semua') return getBank().length;
+    if (id === 'riwayat-salah') return wrongHistoryQuestions().length;
     return getBank().filter(function (q) { return Array.isArray(q.tags) && q.tags.includes(id); }).length;
   }
 
   function filterBank(filterId) {
+    if (filterId === 'riwayat-salah') return wrongHistoryQuestions();
     const bank = getBank();
     if (filterId === 'semua') return bank.slice();
     return bank.filter(function (q) { return Array.isArray(q.tags) && q.tags.includes(filterId); });
@@ -4420,6 +4665,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     else if (ui.tab === 'drill') view = renderDrill();
     else if (ui.tab === 'simulasi') view = renderSimulation();
     else if (ui.tab === 'pola') view = renderPola();
+    else if (ui.tab === 'peta') view = renderPeta();
     else if (ui.tab === 'riwayat') view = renderHistory();
     else view = renderSop();
     app.innerHTML = renderTopbar() + '<main class="main">' + view + '</main>' + renderFooter();
@@ -4588,7 +4834,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     }
     const raw = filterBank(filterId);
     if (!raw.length) {
-      showToast('Belum ada soal untuk filter ini. Tambahkan bank soal dulu.');
+      showToast(filterId === 'riwayat-salah' ? 'Tidak ada soal salah yang tersisa. Semua sudah benar.' : 'Belum ada soal untuk filter ini. Tambahkan bank soal dulu.');
       return;
     }
     const questions = shuffleCopy(raw).map(function (q) { return prepareQuestion(q, true); });
@@ -4604,7 +4850,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       showTrick: false,
       finished: false
     };
-    state.lastFilter = filterId;
+    if (filterId !== 'riwayat-salah') state.lastFilter = filterId;
     saveState();
     ui.tab = 'drill';
     renderApp();
@@ -4785,11 +5031,12 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
         esc(f.label) + '<span class="chip-count">' + countForFilter(f.id) + '</span></button>';
     }).join('');
     const body = d.finished ? renderDrillSummary(d) : renderDrillQuestion(d);
+    const specialNote = d.filter === 'riwayat-salah' ? '<div class="notice"><strong>Latihan dari Riwayat:</strong> soal di bawah diambil dari soal yang terakhir kali kamu jawab belum tepat. Kalau sudah benar, soal itu otomatis keluar dari daftar ini. <button type="button" class="link-btn" data-action="tab" data-tab="riwayat">Lihat Riwayat</button></div>' : '';
     return '<section class="page-head">' +
         '<div><span class="kicker">MODE DRILL CELAH CEPAT</span><h1 class="page-title">Tutup celah, satu pola sekali jalan.</h1><p class="page-desc">Filter subtes, jawab satu per satu, lalu bongkar trik liciknya. Timer per soal menandai jawaban <strong>&lt;30 detik</strong>.</p></div>' +
         '<div class="page-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="open-import">+ Tambah Bank Soal (Paste JSON)</button></div>' +
       '</section>' +
-      '<div class="chip-scroll" role="group" aria-label="Filter drill">' + chips + '</div>' +
+      '<div class="chip-scroll" role="group" aria-label="Filter drill">' + chips + '</div>' + specialNote +
       body;
   }
 
@@ -4899,6 +5146,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     }
     const filtered = all.filter(function (h) { return matches(h, activeId); });
     const correct = all.filter(function (h) { return h.correct; }).length;
+    const wrongCount = wrongHistoryQuestions().length;
     const totalTime = all.reduce(function (sum, h) { return sum + (Number(h.elapsed) || 0); }, 0);
     const limit = Math.max(20, Number(ui.historyLimit) || 20);
     const shown = filtered.slice(0, limit);
@@ -4950,7 +5198,9 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     }
 
     const head = '<section class="page-head"><div><span class="kicker">RIWAYAT LATIHAN</span><h1 class="page-title">Semua jawabanmu, tersimpan.</h1><p class="page-desc">Riwayat ini tersimpan di browser dan tetap ada setelah refresh — hanya hilang kalau kamu menekan tombol hapus. Untuk TKP, “benar” berarti skor maksimal 5.</p></div>' +
-      '<div class="page-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="tab" data-tab="drill">Latihan lagi</button>' +
+      '<div class="page-actions">' +
+      (wrongCount ? '<button type="button" class="btn btn-primary btn-sm" data-action="drill-wrong" title="Ambil soal yang terakhir kali kamu jawab belum tepat">Ulangi soal salah (' + wrongCount + ' soal)</button>' : '') +
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="tab" data-tab="drill">Latihan lagi</button>' +
       (all.length ? '<button type="button" class="btn btn-danger-ghost btn-sm" data-action="clear-history">Hapus semua riwayat</button>' : '') +
       '</div></section>';
 
@@ -4975,6 +5225,34 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     }
 
     return head + stats + '<div class="chip-scroll history-filters" role="group" aria-label="Filter riwayat">' + chips + '</div>' + body;
+  }
+
+  function renderPeta() {
+    const steps = PETA_CARI.steps.map(function (s, i) {
+      return '<div class="peta-step"><span class="peta-step-no">' + (i + 1) + '</span><strong>' + esc(s.time) + '</strong><p>' + esc(s.text) + '</p></div>';
+    }).join('');
+    const groups = PETA_CARI.groups.map(function (g) {
+      const cards = g.items.map(function (item) {
+        return '<article class="peta-card panel">' +
+          '<div class="peta-card-head"><span class="peta-tag">' + esc(item.sub || g.name) + '</span><h3>' + esc(item.title) + '</h3></div>' +
+          '<div class="peta-row"><span class="peta-label">PERTAMA LIHAT</span><p>' + esc(item.first) + '</p></div>' +
+          '<div class="peta-row"><span class="peta-label">CARI DI SINI</span><p>' + esc(item.where) + '</p></div>' +
+          '<div class="peta-row"><span class="peta-label">CARA PUTUSKAN</span><p>' + esc(item.how) + '</p></div>' +
+          '<div class="peta-card-foot"><button type="button" class="btn btn-ghost btn-xs" data-action="jump-drill" data-filter="' + esc(item.filter) + '">Latihan sejenis →</button></div>' +
+        '</article>';
+      }).join('');
+      return '<section class="peta-group peta-group-' + g.id + '">' +
+        '<div class="section-head"><div><span class="kicker">' + g.name + ' · ' + esc(g.target) + '</span><h2>' + esc(g.title) + '</h2><p class="section-sub">' + esc(g.intro) + '</p></div></div>' +
+        '<div class="peta-grid">' + cards + '</div>' +
+      '</section>';
+    }).join('');
+
+    return '<section class="page-head"><div><span class="kicker">PETA CARI JAWABAN</span><h1 class="page-title">Bingung mulai dari mana? Lihat ini dulu.</h1><p class="page-desc">Panduan belajar semua jenis soal TWK, TIU, dan TKP. Tiap kartu menunjukkan apa yang dilihat pertama, di mana polanya, dan cara memilih jawaban — biar tidak buang waktu.</p></div>' +
+        '<div class="page-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="tab" data-tab="sop">Buka SOP TIU</button><button type="button" class="btn btn-ghost btn-sm" data-action="tab" data-tab="pola">Bank Pola &amp; Trik</button></div></section>' +
+      '<div class="peta-steps">' + steps + '</div>' +
+      '<div class="notice"><strong>Ini panduan belajar, bukan bocoran soal.</strong> Jenis soal mengikuti aspek resmi 2026. Untuk latihan, klik tombol <strong>Latihan sejenis</strong> di tiap kartu — filter drill akan terbuka.</div>' +
+      groups +
+      '<div class="sop-footer-note"><strong>Mau lebih dalam?</strong> Buka <button type="button" class="link-btn" data-action="tab" data-tab="sop">SOP TIU</button> untuk 5 langkah tiap pola, atau <button type="button" class="link-btn" data-action="tab" data-tab="pola">Bank Pola &amp; Trik</button> untuk ringkasan lengkap. Setiap soal di drill juga punya tombol “Cara cari pola / Cara baca soal”.</div>';
   }
 
   function drillAnswer(optIndex) {
@@ -5849,6 +6127,11 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       saveState();
       renderApp();
       showToast('Semua riwayat latihan dihapus.');
+    } else if (action === 'drill-wrong') {
+      const wrong = wrongHistoryQuestions();
+      if (!wrong.length) { showToast('Belum ada soal salah. Kerjakan soal dulu.'); return; }
+      if (ui.drill && !ui.drill.finished && ui.drill.answers.some(Boolean) && !window.confirm('Mulai drill soal salah? Sesi drill sebelumnya akan berhenti, tetapi jawabannya sudah tersimpan di Riwayat.')) return;
+      startDrill('riwayat-salah', true);
     } else if (action === 'scroll-bank-sources') {
       const target = document.getElementById('sumber');
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5956,6 +6239,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
 
   
 
+  
   
   
   
