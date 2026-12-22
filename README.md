@@ -2,6 +2,19 @@
 
 Satu aplikasi belajar SKD CPNS offline untuk dibuka di Chrome/Edge. **Cukup buka `index.html`** — di dalamnya ada dua mode yang bisa diakses dari satu halaman:
 
+## Deploy ke Vercel
+
+Repo GitHub: [PandaHost07/CPNSMY](https://github.com/PandaHost07/CPNSMY)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPandaHost07%2FCPNSMY)
+
+1. Klik tombol **Deploy with Vercel** di atas, lalu login dengan akun GitHub/GitLab milikmu.
+2. Pilih repository **CPNSMY** dan tim/akun Vercel yang dipakai.
+3. Biarkan pengaturan default (Framework Preset: **Other**, tanpa build command—aplikasi ini murni HTML statis).
+4. Klik **Deploy**. Vercel akan memberi alamat `https://<nama-project>.vercel.app`.
+
+Setelah terhubung, setiap push ke branch `main` di GitHub akan otomatis dideploy ulang oleh Vercel. `index.html` sudah mandiri (tanpa CDN, tanpa server, tanpa build step).
+
 | Mode | Isi | Akses |
 |---|---|---|
 | **CPNS Speed Lab** | 122 soal (TWK 25, TIU 73, TKP 24), 20 kategori, soal figural SVG, tema Nyaman Mata | Menu **Dashboard / TWK / TIU / TKP / Trik Kilat / Statistik** |
