@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CPNS HOTS Lab 2026 — SKD, Riset, Trik Licik</title>
-  <meta name="description" content="Latihan SKD CPNS 2026 HOTS: 125 soal (TWK 30, TIU 50, TKP 45), termasuk figural dan operasi hitung campuran, roadmap 6 minggu, simulasi CAT BKN penuh 110 soal, panduan pola gambar, dan import JSON.">
+  <title>CPNS HOTS Lab 2026 — Latihan SKD Mandiri</title>
+  <meta name="description" content="Latihan mandiri SKD CPNS 2026: 125 soal HOTS orisinal (TWK 30, TIU 50, TKP 45), roadmap 6 minggu, SOP Rumus Pasti TIU, simulasi CAT 110 soal/100 menit, bank pola & sumber resmi, dan import JSON.">
   <meta name="theme-color" content="#070b14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235eead4'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' text-anchor='middle' fill='%23041018' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E">
   <style>
+
 
 
 :root {
@@ -1155,6 +1156,61 @@ body.modal-open { overflow: hidden; }
 
 /* ============================ Responsif ============================ */
 
+
+/* ============================ SOP TIU ============================ */
+.sop-kit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 4px; }
+.sop-kit-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025); }
+.sop-kit-card span { display: block; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.sop-kit-card p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.sop-group-section { margin-top: 30px; }
+.sop-list { display: flex; flex-direction: column; gap: 12px; }
+.sop-card { overflow: hidden; }
+.sop-card > summary, .sop-prompt > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; }
+.sop-card > summary::-webkit-details-marker, .sop-prompt > summary::-webkit-details-marker { display: none; }
+.sop-card[open] > summary, .sop-prompt[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.sop-summary-main { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; min-width: 0; }
+.sop-summary-main strong { font-size: 16px; }
+.sop-group { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.sop-group.numerik { color: var(--amber); border-color: rgba(251, 191, 36, .3); background: rgba(251, 191, 36, .06); }
+.sop-group.verbal { color: #c4b5fd; border-color: rgba(129, 140, 248, .35); background: rgba(129, 140, 248, .09); }
+.sop-group.figural { color: #7dd3fc; border-color: rgba(125, 211, 252, .3); background: rgba(125, 211, 252, .07); }
+.sop-aspect { color: var(--dim); font-size: 11px; line-height: 1.4; }
+.sop-arrow { flex: 0 0 auto; color: var(--accent); font-size: 20px; line-height: 1; transition: transform .15s ease; }
+.sop-card[open] .sop-arrow, .sop-prompt[open] .sop-arrow { transform: rotate(45deg); }
+.sop-body { padding: 4px 20px 20px; }
+.sop-part { margin-top: 16px; }
+.sop-label { color: var(--accent); font-size: 10.5px; font-weight: 800; letter-spacing: .065em; line-height: 1.45; text-transform: uppercase; }
+.sop-label span { color: var(--dim); font-weight: 600; letter-spacing: .03em; }
+.sop-text { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.sop-flow { margin: 8px 0 0; padding: 12px 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: rgba(7, 11, 20, .55); color: #d6e2f8; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; white-space: pre; }
+.sop-example { margin-top: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(129, 140, 248, .07); }
+.sop-example-tag { display: block; color: #c4b5fd; font-size: 9.5px; font-weight: 800; letter-spacing: .07em; }
+.sop-question { margin: 8px 0; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.55; }
+.sop-figure { margin: 10px 0; overflow-x: auto; }
+.sop-answer { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.sop-steps-title { margin: 12px 0 0; color: var(--text); font-size: 12px; font-weight: 700; }
+.sop-steps { margin: 5px 0 0; padding-left: 20px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.sop-steps li { margin: 3px 0; }
+.sop-card-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sop-card-foot .hint { margin: 0; }
+.sop-prompt-wrap { margin-top: 32px; }
+.sop-prompt > summary { font-weight: 700; }
+.sop-prompt-body { padding: 4px 20px 20px; }
+.sop-prompt-text { margin: 12px 0; padding: 14px; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: rgba(7, 11, 20, .55); color: var(--muted); font-family: var(--mono); font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sop-prompt-body .modal-tools { margin-top: 4px; }
+.sop-footer-note { margin-top: 22px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; color: var(--dim); font-size: 11.5px; line-height: 1.55; }
+.sop-footer-note a, .notice a { color: var(--accent); }
+.sim-official { margin-top: 16px; padding: 14px; border: 1px dashed rgba(94, 234, 212, .25); border-radius: 14px; background: rgba(94, 234, 212, .05); }
+.sim-official strong { display: block; margin-bottom: 4px; color: var(--accent); font-size: 12px; }
+.sim-official p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.sim-identity { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .025); }
+.sim-identity-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; color: var(--dim); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.sim-identity-head small { color: var(--dim); font-size: 10px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.sim-field { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 10.5px; font-weight: 700; }
+.sim-field input { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: rgba(7, 11, 20, .55); color: var(--text); font-size: 13px; }
+.sim-field input:focus { border-color: rgba(94, 234, 212, .55); box-shadow: 0 0 0 3px rgba(94, 234, 212, .12); }
+.sim-field input::placeholder { color: var(--dim); }
+
 @media (max-width: 1080px) {
   .week-list { grid-template-columns: 1fr; }
   .sim-layout { grid-template-columns: 1fr; }
@@ -1162,10 +1218,10 @@ body.modal-open { overflow: hidden; }
   .sim-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1200px) {
   .brand { display: none; }
   .topbar-inner { padding: 9px 14px; gap: 0; }
-  .tabs { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .tabs { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
   .tab-btn {
     flex-direction: column;
     justify-content: center;
@@ -1262,6 +1318,20 @@ body.modal-open { overflow: hidden; }
   .modal { border-radius: 20px 20px 0 0; max-height: 92vh; }
 }
 
+
+@media (max-width: 900px) {
+  .sop-kit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .sop-kit { grid-template-columns: 1fr; }
+  .sop-card > summary, .sop-prompt > summary { padding: 14px; }
+  .sop-body, .sop-prompt-body { padding: 4px 14px 18px; }
+  .sop-aspect { flex-basis: 100%; }
+  .sop-flow { font-size: 11px; }
+  .sop-prompt-text { max-height: 300px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1272,6 +1342,7 @@ body.modal-open { overflow: hidden; }
   }
 }
 
+  
   
   
   </style>
@@ -1286,6 +1357,7 @@ body.modal-open { overflow: hidden; }
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+
 
 
 /* ============================================================
@@ -1423,7 +1495,7 @@ const BANK = [
     explain: 'Menyatukan warga asli dan pendatang serta mengutamakan kebersamaan mencerminkan sila ketiga (Persatuan Indonesia). Pengambilan keputusan melalui musyawarah dan pelaksanaannya bersama-sama mencerminkan sila keempat (Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan).',
     biasa: 'Hafalkan kata kunci tiap sila, lalu cocokkan satu per satu dengan kalimat soal.',
     licik: 'Pecah soal menjadi dua aksi: (1) menyatukan dua kelompok → sila 3; (2) musyawarah lalu dilaksanakan bersama → sila 4. Cari pasangan 3–4.',
-    pola: 'FR TWK 2024 cenderung menguji penerapan nilai dalam kasus, bukan hafalan lambang sila.'
+    pola: 'TWK menguji penerapan nilai dalam kasus, bukan hafalan lambang sila.'
   },
   {
     id: 'twk-2', subtes: 'TWK', topic: 'Pancasila', level: 'HOTS', tags: ['twk-penalaran', 'twk-pilar'],
@@ -1837,7 +1909,7 @@ const BANK = [
     explain: 'Polanya bergantian: ×3 lalu dikurangi bilangan yang terus naik (4, 5, 6, ...). 4×3=12, 12−4=8, 8×3=24, 24−5=19, 19×3=57. Berikutnya 57−6=51, lalu 51×3=153.',
     biasa: 'Hitung selisih antarsuku, lalu coba tebak operasi bergantian.',
     licik: 'Kalau deret bolak-balik naik-turun, curigai ×3 lalu −4, −5, −6. Lihat pasangan 4→12→8 dan 24→19→57. Butuh <20 detik.',
-    pola: 'Deret FR CPNS 2024 dengan pola ×3 lalu pengurangan bertingkat pernah dilaporkan muncul.'
+    pola: 'Deret angka dengan operasi bergantian; kenali pola ×3 lalu pengurangan bertingkat.'
   },
   {
     id: 'tiu-2', subtes: 'TIU', topic: 'Deret Angka', level: 'HOTS', tags: ['tiu-deret'],
@@ -2040,7 +2112,7 @@ const BANK = [
     explain: 'Jumlah sisi bertambah satu dari kiri ke kanan dan dari atas ke bawah. Baris pertama 3, 4, 5; baris kedua 4, 5, 6; baris ketiga 5, 6, maka berikutnya 7 sisi (segi tujuh).',
     biasa: 'Hitung jumlah sisi tiap gambar dan cari pola per baris/kolom.',
     licik: 'Lanjutkan baris ketiga atau kolom ketiga: 5 → 6 → 7. Opsi segi tujuh langsung dipilih. Jangan terkecoh ukuran gambar.',
-    pola: 'Penalaran matriks dengan deret jumlah sisi; FR figural 9 kotak pernah dilaporkan sebagai soal sulit.'
+    pola: 'Penalaran matriks dengan deret jumlah sisi; periksa baris lalu kolom.'
   },
 
   /* ============================================================
@@ -2586,7 +2658,7 @@ const BANK = [
     explain: 'Antiradikalisme menuntut sikap bijak: menolak ajakan yang bertentangan dengan ideologi negara, tetap berdialog, dan melapor bila mengarah pada kekerasan atau upaya penggulingan ideologi. Opsi terbaik mencakup dialog, edukasi, dan kewaspadaan. Berdiskusi dengan tenang juga baik, tetapi belum menegaskan sikap dan langkah pelaporan.',
     biasa: 'Pilih opsi yang paling seimbang antara tegas dan tetap berdialog.',
     licik: 'Skor 5 = ingatkan + diskusi + lapor bila mengarah kekerasan/penggulingan. Opsi membiarkan atau menyebarkan artikel turun.',
-    pola: 'FR TKP 2024 menyebut isu radikalisme dan keamanan nasional sebagai soal aktual.'
+    pola: 'Antiradikalisme: waspadai ajakan ideologis dan lapor bila mengarah pada kekerasan.'
   },
 
   /* ============================================================
@@ -3216,7 +3288,7 @@ const ROADMAP = [
       { day: 2, title: 'Drill TWK + TIU celah terendah', detail: 'Perbaiki skor terendah dari hasil simulasi.' },
       { day: 3, title: 'Drill TKP Skor 5 — target 90%', detail: 'Cari kata kunci opsi skor 5 pada tiap soal.' },
       { day: 4, title: 'Simulasi CAT B — target selesai tepat waktu', detail: 'Aturan 60 detik: lewati, tandai, kembali.' },
-      { day: 5, title: 'Review Bank Pola FR & Trik Licik', detail: 'Hafalkan kata kunci per subtes, bukan hafalan soal.' },
+      { day: 5, title: 'Review Bank Pola & Trik Licik', detail: 'Hafalkan kata kunci per subtes, bukan hafalan soal.' },
       { day: 6, title: 'Simulasi CAT C — simulasi terakhir', detail: 'Baca hasil; tentukan 2 kebiasaan yang harus dijaga saat ujian.' },
       { day: 7, title: 'Persiapan akhir', detail: 'Tidur cukup, siapkan berkas, baca ringkasan trik saja.' }
     ]
@@ -3265,12 +3337,12 @@ const POLA_SECTIONS = [
         ]
       },
       {
-        title: 'Peta Field Report (FR) 2024',
+        title: 'Batas data resmi & latihan mandiri',
         poin: [
-          'TWK: penalaran penerapan nilai, sejarah BPUPKI/PPKI dan organisasi pergerakan, opsi mirip, Bahasa Indonesia (gagasan utama, simpulan, kalimat efektif, pola kalimat).',
-          'TIU: deret angka, operasi pecahan/desimal/persen, figural 9 kotak, penalaran analitis yang memakan waktu, silogisme dua premis, tabel/ hubungan X–Y.',
-          'TKP: isu terkini (netralitas ASN, pilkada/golput, inovasi kerja, radikalisme/spionase), opsi singkat dengan stem panjang, penempatan diri antara kerja dan pribadi.',
-          'Catatan: FR adalah laporan peserta di media/portal berita, bukan bocoran resmi. Gunakan untuk mengenali kecenderungan pola.'
+          'BKN tidak mempublikasikan bank soal SKD. Simulasi resmi CAT BKN hanya untuk pengenalan tampilan/mekanisme dan tidak berisi substansi soal ujian.',
+          'Semua soal dan pembahasan di aplikasi ini adalah latihan mandiri yang disusun orisinal; bukan soal resmi atau bocoran.',
+          'Acuan aspek: KepmenPANRB 674/2026. Sumber lengkap dan tautan resmi ada di bagian “Sumber & disclaimer” di bawah.',
+          'Ingin mencoba fasilitas resmi BKN? Buka cat.bkn.go.id/simulasi. Perlu akun dan tidak memuat substansi soal ujian.'
         ]
       }
     ]
@@ -3281,7 +3353,7 @@ const POLA_SECTIONS = [
       {
         title: 'Pancasila: kasus, bukan hafalan lambang', filter: 'twk-pilar',
         poin: [
-          'FR 2024 menunjukkan TWK bergeser ke penalaran penerapan nilai, bukan sekadar hafalan.',
+          'TWK menguji penerapan nilai dalam kasus; pahami makna sila, bukan hafalan lambangnya.',
           'Bentuk umum: konflik warga, musyawarah, gotong royong, kebebasan beragama, keadilan sosial.',
           'Kata kunci sila: 1 = Ketuhanan/agama; 2 = kemanusiaan/adil beradab; 3 = persatuan/kerukunan; 4 = musyawarah/kerakyatan; 5 = keadilan sosial.'
         ],
@@ -3320,7 +3392,7 @@ const POLA_SECTIONS = [
           'Gagasan utama paragraf deduktif di awal, induktif di akhir, campuran di awal dan akhir.',
           'Ciri kalimat efektif: hemat kata, struktur jelas, ejaan dan kata baku benar.',
           'Kata baku jebakan: praktik, apotek, nasihat, risiko, izin, kualitas.',
-          'FR 2024: struktur kalimat/SPOK, kata bercetak miring, dan simpulan narasi.'
+          'Materi latihan: gagasan utama, simpulan, kalimat efektif, ejaan, dan kata baku.'
         ],
         licik: 'Buang opsi bertele-tele: "para ...-...", "kepada ... dimohon", "untuk" yang tidak perlu. Untuk paragraf, baca kalimat awal dan akhir dulu.'
       },
@@ -3342,7 +3414,7 @@ const POLA_SECTIONS = [
         title: 'Deret Angka', filter: 'tiu-deret',
         poin: [
           'Pola: selisih tetap/bertingkat, operasi bergantian (×3−n, ×2+n), lompat 2 deret, selisih kuadrat, prima, Fibonacci, dua suku diminta.',
-          'FR 2024: deret angka beberapa kali muncul; bentuk populer: 4, 12, 8, 24, 19, 57, … dan deret bertingkat.'
+          'Pola kotak angka: lihat angka tengah dan angka sekeliling; coba +, −, ×, ÷ sederhana.'
         ],
         licik: 'Cek selisih dulu, lalu rasio. Naik-turun? pecah ganjil-genap. Dua suku diminta? cari operasi berpasangan. Untuk opsi, sering kali angka satuan sudah cukup untuk eliminasi.'
       },
@@ -3350,7 +3422,7 @@ const POLA_SECTIONS = [
         title: 'Hitung Cepat', filter: 'tiu-hitung',
         poin: [
           'Bentuk: operasi campuran pecahan/desimal/persen, diskon bertingkat, rata-rata, perbandingan pekerja×hari, kecepatan = jarak/waktu.',
-          'FR 2024: pecahan, desimal, dan persen mendominasi operasi matematika dasar; soal cerita relatif mudah.'
+          'Trik inti: ubah persen ke pecahan, coret faktor, dan cek angka satuan opsi.'
         ],
         licik: '×25 = ×100÷4; 37,5% = 3/8; diskon bertingkat = faktor (mis. 0,75×0,9); bagi desimal geser koma; pembulatan 99/999.'
       },
@@ -3382,7 +3454,7 @@ const POLA_SECTIONS = [
         title: 'Penalaran Analitis', filter: 'tiu-silogisme',
         poin: [
           'Bentuk: urutan, jadwal, posisi duduk, syarat bersyarat, penempatan orang/objek.',
-          'FR 2024: tipe ini memakan waktu paling lama; jangan terjebak satu soal.'
+          'Latih dengan menggambar kursi, garis, atau tabel; mulai dari syarat yang paling mengikat.'
         ],
         licik: 'Tulis semua syarat menjadi rantai, gambar kursi/garis, mulai dari syarat paling mengikat. Coret opsi yang melanggar satu syarat.'
       },
@@ -3399,7 +3471,7 @@ const POLA_SECTIONS = [
         poin: [
           'Bentuk 3×3 dengan satu sel kosong; baca pola per baris lalu per kolom.',
           'Ciri yang diubah: bentuk, jumlah sisi, rotasi, pencerminan, shading/isi, posisi elemen.',
-          'FR 2024: figural 9 kotak dilaporkan sebagai tantangan tersendiri.'
+          'Untuk gambar bersarang, hitung bentuk luar dan dalam sebagai dua pola terpisah.'
         ],
         licik: 'Tentukan pola per baris lebih dulu (biasanya paling mudah), baru per kolom. Cari sel yang paling banyak memberi petunjuk.'
       }
@@ -3539,7 +3611,7 @@ const POLA_SECTIONS = [
         poin: [
           'Tidak ada jawaban benar-salah; tiap opsi bernilai 1–5, kosong 0. Selalu isi.',
           'Stem panjang, opsi singkat. Fokus pada tindakan paling tepat, bukan yang paling terdengar sopan.',
-          'FR 2024: isu terkini (netralitas ASN, pilkada/golput, inovasi kerja, radikalisme/spionase, adaptasi TIK), stem panjang, opsi singkat.',
+          'Aspek resmi TKP: pelayanan publik, jejaring kerja, sosial budaya, adaptasi TIK, profesionalisme, antiradikalisme.',
           'Rumus skor 5: proaktif + empati + prosedur/etika + solusi + kolaborasi.'
         ],
         licik: 'Coret opsi pasif (menunggu, diam, membiarkan), menyalahkan orang lain, melanggar aturan, dan opsi ekstrem. Sisanya cari yang paling lengkap dan etis.'
@@ -3605,54 +3677,154 @@ const SOURCES = [
   {
     label: 'KepmenPANRB Nomor 674 Tahun 2026 — JDIH KemenPANRB',
     url: 'https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140',
-    note: 'Acuan resmi kisi-kisi dan nilai ambang batas SKD CPNS 2026.'
+    note: 'Acuan resmi kisi-kisi, jumlah soal, penilaian, dan nilai ambang batas SKD CPNS 2026.'
   },
   {
-    label: 'detikEdu — SKD CPNS 2026: Durasi, Materi, Jumlah Soal, dan Pembobotan',
-    url: 'https://www.detik.com/edu/detikpedia/d-8781715/skd-cpns-2026-durasi-materi-jumlah-soal-dan-pembobotan',
-    note: 'Rincian materi, jumlah soal, dan penilaian berdasarkan KepmenPANRB 674/2026.'
+    label: 'BKN — Simulasi CAT BKN (resmi)',
+    url: 'https://cat.bkn.go.id/simulasi',
+    note: 'Fasilitas resmi BKN untuk mengenal tampilan dan mekanisme CAT. Perlu membuat akun. Tidak berisi substansi soal ujian.'
   },
   {
-    label: 'Kompas.com — Daftar Materi SKD CPNS 2026 Resmi Diumumkan',
-    url: 'https://www.kompas.com/tren/read/2026/11/26/130000365/daftar-materi-skd-cpns-2026-resmi-diumumkan-apa-saja-isinya-',
-    note: 'Rumusan aspek TWK, TIU, dan TKP termasuk adaptasi TIK.'
+    label: 'BKN — FAQ CAT: Apa tujuan simulasi CAT?',
+    url: 'https://cat.bkn.go.id/faq?page=20',
+    note: 'BKN menegaskan simulasi CAT hanya untuk pengenalan aplikasi dan tidak berisi substansi soal yang akan diujikan.'
   },
   {
-    label: 'Ambis.id — Fakta SKD CPNS: Format, Nilai, dan Ambang Batas 2021–2026',
-    url: 'https://ambis.id/fakta/skd-cpns',
-    note: 'Tabel pembanding aturan dan ambang batas; bukan situs resmi, dipakai sebagai rujukan silang.'
+    label: 'BKN — Tidak Ada Bimbel CPNS yang Terkait dengan BKN',
+    url: 'https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/',
+    note: 'Rilis BKN 15 Desember 2026: tidak ada bimbel yang berafiliasi dengan BKN; waspadai bocoran dan janji kelulusan.'
   },
   {
     label: 'BKN — Buku Panduan Penggunaan Aplikasi CAT (PDF)',
     url: 'https://www.bkn.go.id/wp-content/uploads/2020/05/2.-Buku-Panduan-utk-Panitia-Instansi-v2.pdf',
-    note: 'Keterangan warna navigasi CAT: merah belum dijawab, hijau sudah dijawab.'
+    note: 'Panduan umum CAT BKN; keterangan warna navigasi: merah belum dijawab, hijau sudah dijawab.'
   },
   {
-    label: 'Berita DIY — FR SKD CPNS Hari 1 hingga 6 Oktober 2024',
-    url: 'https://beritadiy.pikiran-rakyat.com/citizen/pr-708695053/fr-skd-cpns-hari-1-hingga-6-di-oktober-2024-ini-field-report-soal-bocoran-skd-twk-tiu-dan-tkp-yang-keluar?page=all',
-    note: 'Rangkuman FR publik peserta; bukan bocoran resmi.'
-  },
-  {
-    label: 'Tribun Jatim — Kisi-kisi dan Pembahasan Soal TIU Deret Angka dan Verbal Analogi',
-    url: 'https://jatim.tribunnews.com/2024/10/01/kisi-kisi-dan-pembahasan-soal-tiu-deret-angka-dan-verbal-analogi-paling-sulit-dalam-skd-cpns-2024?page=all',
-    note: 'Contoh pola deret angka dan analogi yang beredar menjelang SKD 2024.'
-  },
-  {
-    label: 'Kompasiana — Bocoran Soal TIU Numerik CPNS 2025 yang Sering Muncul',
-    url: 'https://www.kompasiana.com/jiansafitri2898/68ae7dccc925c45b74762e82/terbongkar-bocoran-soal-tiu-numerik-cpns-2025-yang-sering-muncul?page=all',
-    note: 'Artikel komunitas; petunjuk pola, bukan sumber resmi.'
-  },
-  {
-    label: 'AyoJakarta — Strategi Figural dan Figural 9 Kotak yang Sering Muncul (SKD 2024)',
-    url: 'https://www.ayojakarta.com/news/0315403/pasti-keluar-di-tiu-ini-strategi-jitu-mengerjakan-soal-figural-dan-figural-9-kotak-yang-sering-muncul-dalam-skd-cpns-2024',
-    note: 'Strategi eliminasi figural berdasarkan FR peserta.'
-  },
-  {
-    label: 'Tribun Timur — Kisi-kisi Soal SKD Berubah di CPNS 2026',
-    url: 'https://makassar.tribunnews.com/news/1859694/kisi-kisi-soal-skd-berubah-di-cpns-2026-ini-perbedaannya-dibanding-cpns-2024',
-    note: 'Perbandingan kisi-kisi 2026 dan 2024: penalaran induktif, matriks, TIK.'
+    label: 'BKN — Portal SSCASN (resmi)',
+    url: 'https://sscasn.bkn.go.id/',
+    note: 'Kanal resmi pendaftaran seleksi ASN. Selalu cek informasi jadwal dan ketentuan terbaru di kanal resmi BKN/SSCASN.'
   }
 ];
+
+const SOP_TIU = [
+  {
+    id: 'deret', group: 'Numerik', title: 'Deret Angka', filter: 'tiu-deret', official: 'Numerik — deret angka',
+    radar: 'Ciri 3 detik: angka naik-turun, jarak antarsuku melebar, atau ada suku yang dilompati. Lihat selisih/rasio dua suku dulu, jangan lihat angka besarnya. Kalau berbentuk kotak angka, lihat angka tengah sebagai hasil operasi angka sekeliling.',
+    flow: '[Input: deret]\n→ [Hitung selisih / rasio 2 suku pertama]\n   ├ selisih tetap → +/− tetap\n   ├ selisih berubah → selisih tingkat 2 (kuadrat/berlipat)\n   ├ naik-turun → pecah ganjil–genap\n   └ angka mirip kelipatan → tulis operasi mini (×2−3, ÷2+8)\n→ [Uji operasi pada 2 suku berikutnya]\n→ [Hitung suku yang ditanya]\n→ [Cocokkan opsi, buang yang digit terakhirnya salah]',
+    protocol: 'Tidak perlu hitung nilai penuh. Cukup cari operasinya. Selisih 2,4,8,16 → lanjut +32 atau ×2−3. Untuk angka besar, bulatkan ke puluhan/100 lalu koreksi. Cek angka satuan opsi untuk eliminasi. Deret pecahan: pisahkan pembilang dan penyebut. Pola kotak: coba jumlah/selisih/kali angka sekeliling menuju angka tengah.',
+    exampleId: 'tiu-33',
+    steps: ['Lihat 5 → 7: ×2−3.', 'Uji 7 → 11: ×2−3 juga; pola cocok.', '35 × 2 − 3 = 67.'],
+    trap: 'Paling sering: berhenti setelah dua suku cocok. Pola harus cocok untuk semua suku. Buang opsi yang angka satuannya salah; kalau ragu, cek selisih 2, 4, 8, 16.'
+  },
+  {
+    id: 'berhitung', group: 'Numerik', title: 'Berhitung / Hitung Cepat', filter: 'tiu-hitung', official: 'Numerik — berhitung',
+    radar: 'Ciri 3 detik: ada persen, desimal, pecahan, kurung, atau kata “dari”, “diskon”, “pajak”. Perhatikan ekor angka 5, 25, 75, 8, 9. Tujuanmu bukan menghitung panjang, tapi menyederhanakan.',
+    flow: '[Input: ekspresi campuran]\n→ [Ubah persen/pecahan ke bentuk paling sederhana]\n   ├ ada × dan ÷ → kerjakan ×/÷ dulu\n   ├ ekor 5 → pinjam 2 (35 = 70/2)\n   ├ ekor 25/75 → pinjam 4 (25 = 100/4; 75 = 300/4)\n   ├ ekor 1–3 → pecah tambah (23 = 20+3)\n   └ ekor 8–9 → pecah kurang (39 = 40−1)\n→ [Coret menyilang atas–bawah]\n→ [Bulatkan + cek digit terakhir opsi]\n→ [Pilih jawaban]',
+    protocol: 'Trik inti: coret menyilang (faktor atas dengan bawah), pinjam genap (ekor 5/25/75), pecah puluhan (21–23 tambah; 38–39 kurang), dan cek satuan opsi. Contoh cepat: 37,5% = 3/8; 99 × 6 = 600 − 6; 35 × 14 = 70 × 7. Urutan: kurung → ×/÷ → +/−.',
+    exampleId: 'tiu-42',
+    steps: ['Ubah 37,5% = 3/8; 3/8 × 640 = 240.', '2,5 × 12 = 30.', '240 + 30 − 40 = 230.'],
+    trap: 'Paling sering: menjumlahkan persentase (20% + 10%) padahal diskon lalu pajak harus memakai faktor (0,8 × 1,1). Juga salah urutan operasi. Buang opsi yang ekor/angkatanya jelas beda.'
+  },
+  {
+    id: 'perbandingan', group: 'Numerik', title: 'Perbandingan Kuantitatif', filter: 'tiu-perbandingan', official: 'Numerik — perbandingan kuantitatif',
+    radar: 'Ciri 3 detik: ada dua besaran x dan y, dua kolom, pernyataan “lebih besar”, “persen dari”, rata-rata, atau dua–tiga data yang harus disimpulkan. Tanya dulu: perlu hitung penuh, atau cukup bandingkan?',
+    flow: '[Input: x, y, atau data kuantitatif]\n→ [Samakan bentuk: persen → pecahan/desimal]\n   ├ nilai mudah → hitung langsung\n   ├ nilai besar → coret faktor yang sama\n   ├ bentuk pecahan → bandingkan pembilang/penyebut atau selisihkan\n   └ data 2–3 angka → cek data mana yang cukup untuk menyimpulkan\n→ [Tentukan >, <, =, atau kesimpulan data]\n→ [Uji dengan 1 angka contoh kalau perlu]\n→ [Cocokkan opsi]',
+    protocol: 'Trik: bagi kedua sisi dengan faktor yang sama, ubah persen ke pecahan, lalu cek digit/satuan. Jangan mengkuadratkan atau menghitung penuh kalau cukup disederhanakan. Untuk dua–tiga data, tulis dulu apa yang ditanya, lalu buang data yang tidak relevan.',
+    exampleId: 'tiu-50',
+    steps: ['x = 20% × 3/4 = 0,15.', 'y = 0,75% × 20 = 0,15.', 'Keduanya 3/20, jadi x = y.'],
+    trap: 'Paling sering: membandingkan persen dengan pecahan tanpa menyamakan bentuk, atau membaca arah “persen dari” terbalik. Opsi “tidak dapat ditentukan” hanya benar bila data memang kurang, bukan karena kamu malas menghitung.'
+  },
+  {
+    id: 'cerita', group: 'Numerik', title: 'Soal Cerita', filter: 'tiu-hitung', official: 'Numerik — soal cerita',
+    radar: 'Ciri 3 detik: kalimat panjang, satuan (menit, liter, rupiah, km), kata “sisa”, “bersama”, “selama”, “diskon lalu pajak”. Garis bawahi yang ditanya dan samakan satuannya dulu.',
+    flow: '[Input: cerita]\n→ [Tulis diketahui dalam satuan yang sama]\n→ [Kenali pola: laju, perbandingan, sisa, diskon/pajak, atau rata-rata]\n→ [Buat satu persamaan/operasi]\n→ [Hitung dengan faktor/pecahan]\n→ [Kembalikan ke satuan jawaban]\n→ [Cek opsi]',
+    protocol: 'Laju gabungan = jumlah laju; waktu = volume ÷ laju. Diskon lalu pajak = faktor bertingkat. 1/2 jam = 30 menit. Untuk angka besar, bulatkan dulu lalu koreksi; cek satuan opsi. Jangan menjumlahkan waktu; jumlahkan lajunya.',
+    exampleId: 'tiu-44',
+    steps: ['Laju A = 600 ÷ 20 = 30 L/menit.', 'Laju B = 600 ÷ 30 = 20 L/menit.', 'Gabungan 50 L/menit; 600 ÷ 50 = 12 menit.'],
+    trap: 'Paling sering: salah satuan, menjumlahkan waktu (1/20 + 1/30), atau lupa total vs sisa. Coret opsi yang satuannya tidak masuk akal dan pilih yang konsisten dengan persamaanmu.'
+  },
+  {
+    id: 'silogisme', group: 'Verbal', title: 'Silogisme', filter: 'tiu-silogisme', official: 'Verbal — silogisme',
+    radar: 'Ciri 3 detik: kata “semua”, “sebagian”, “tidak ada”, “jika … maka”, “hanya jika”, “jika dan hanya jika”. Lingkari kuantor dan arah implikasinya.',
+    flow: '[Input: premis]\n→ [Tandai kuantor/implikasi]\n   ├ semua/sebagian/tidak ada → gambar Venn mini\n   ├ p → q → kontraposisi ¬q → ¬p\n   └ “hanya jika” = syarat perlu; “jika dan hanya jika” = dua arah\n→ [Rangkai rantai yang pasti]\n→ [Cek tiap opsi: harus pasti, bukan mungkin]\n→ [Coret opsi yang membalik arah]',
+    protocol: 'Tipe ini tanpa angka besar. Protokol cepat: “sebagian” tidak pernah menjadi “semua”; p → q tidak boleh dibalik; ingkaran “semua A adalah B” = “ada A yang bukan B”. Untuk “hanya jika”, syarat di belakang adalah syarat perlu.',
+    exampleId: 'tiu-47',
+    steps: ['“Harus telah menyelesaikan penilaian” = syarat perlu.', 'Sari belum memenuhi syarat → Sari tidak dapat ikut.', 'Jangan tambah kesimpulan soal nilai atau masa depannya.'],
+    trap: 'Paling sering: membalik implikasi, mengubah “sebagian” jadi “semua”, atau menyimpulkan akibat saat anteseden tidak terjadi. Buang opsi yang memakai “pasti” berlebihan.'
+  },
+  {
+    id: 'induktif', group: 'Verbal', title: 'Penalaran Induktif', filter: 'tiu-induktif', official: 'Verbal — penalaran induktif',
+    radar: 'Ciri 3 detik: data/tren/sampel, kata “paling berpeluang”, “paling didukung”, “kesimpulan yang paling tepat”. Jawabannya bukan benar mutlak, tapi paling masuk akal.',
+    flow: '[Input: data/tren/sampel]\n→ [Lihat pola naik-turun dan keterbatasan data]\n→ [Buang opsi over-generalisasi: selalu, pasti, semua]\n→ [Pilih simpulan terbatas yang didukung data]\n→ [Cek apakah ada opsi yang melampaui bukti]\n→ [Pilih yang paling hati-hati]',
+    protocol: 'Tipe ini tanpa angka besar. Kalau ada persen/rasio, cukup bandingkan. Pola cepat: naik-turun berulang → lanjutkan iramanya; sampel kecil → pilih simpulan “berpotensi/perlu diuji”, bukan “pasti”.',
+    exampleId: 'tiu-12',
+    steps: ['Data: 120 → 150 → 135 → 165 → 150 → 180.', 'Pola +30, −15, +30, −15, +30.', 'Berikutnya −15 → 165.'],
+    trap: 'Paling sering: memilih opsi “pasti/selalu” berlebihan atau mengabaikan sampel kecil. Eliminasi opsi paling ekstrem dulu.'
+  },
+  {
+    id: 'analitis', group: 'Verbal', title: 'Penalaran Analitis', filter: 'tiu-silogisme', official: 'Verbal — penalaran analitis',
+    radar: 'Ciri 3 detik: daftar nama/tempat/jadwal, syarat “tepat setelah”, “sebelah”, “di ujung”, “bukan”. Kamu wajib menggambar kursi/garis/tabel.',
+    flow: '[Input: syarat berderet]\n→ [Gambar slot/kursi/tabel]\n→ [Tempatkan syarat paling mengikat lebih dulu]\n   ├ posisi pasti (di tengah) → isi langsung\n   ├ “di ujung” → uji dua kemungkinan\n   └ syarat negatif → coret slot yang terlarang\n→ [Cari posisi yang sama di semua kemungkinan]\n→ [Jawab yang ditanya]',
+    protocol: 'Tanpa angka besar. Protokol cepat: singkat nama (A–E), mulai dari syarat tetap, lalu uji dua kasus. Kalau posisi yang ditanya sama di kedua kasus, itulah jawabannya. Jangan membaca ulang semua syarat dari awal.',
+    exampleId: 'tiu-49',
+    steps: ['C = kursi 3, B = kursi 4.', 'D di ujung (1 atau 5); E tidak bersebelahan dengan C → E di ujung yang bukan D.', 'A selalu di kursi 2.'],
+    trap: 'Paling sering: tidak menggambar, lupa syarat negatif, atau mencoba semua kemungkinan tanpa mengeliminasi. Coret opsi yang melanggar satu syarat saja.'
+  },
+  {
+    id: 'figural-serial', group: 'Figural', title: 'Figural Serial', filter: 'tiu-figural', official: 'Figural — serial gambar',
+    radar: 'Ciri 3 detik: satu elemen asimetris — panah, kaki siku, titik, jumlah sisi, isi — berubah antargambar. Pilih satu elemen dulu; jangan lihat seluruh gambar.',
+    flow: '[Input: frame 1–3]\n→ [Pilih satu atribut: rotasi / cermin / posisi / jumlah / isi]\n→ [Hitung perubahannya]\n   ├ zig-zag atau jenis gambar berganti → pisahkan ganjil–genap\n   ├ bentuk berbeda tiap frame → cek rotasi/cermin\n   └ isi berganti → cek kosong/terisi\n→ [Terapkan ke frame terakhir]\n→ [Cari opsi yang melanggar paling sedikit aturan]',
+    protocol: 'Tanpa angka besar. Protokol cepat: rotasi +45°/+90°; cermin kiri–kanan vs atas–bawah; jumlah sisi/titik naik-turun; isi kosong/terisi; posisi bergeser. Periksa isi dulu, lalu arah putar.',
+    exampleId: 'tiu-21',
+    steps: ['Panah berputar +45° setiap frame.', 'Isi bergantian kosong–terisi–kosong–terisi.', 'Setelah 135° terisi → 180° kosong.'],
+    trap: 'Paling sering: menganggap cermin sama dengan rotasi, terkecoh ukuran gambar, atau berhenti di satu atribut padahal ada dua yang berubah. Buang opsi yang melanggar satu atribut.'
+  },
+  {
+    id: 'figural-analogi', group: 'Figural', title: 'Figural Analogi', filter: 'tiu-figural', official: 'Figural — analogi gambar',
+    radar: 'Ciri 3 detik: A : B :: C : ?. Cari satu kata kerja hubungan. Perhatikan bentuk luar, bentuk dalam, isi, rotasi, atau posisi.',
+    flow: '[Input: A : B :: C : ?]\n→ [Bandingkan A dan B]\n   ├ tukar luar–dalam → tukar juga posisinya?\n   ├ putar → berapa derajat dan arahnya?\n   ├ cermin → kiri–kanan atau atas–bawah?\n   └ tambah/kurang atribut → berapa?\n→ [Tulis hubungan dalam satu kalimat]\n→ [Terapkan kalimat yang sama ke C]\n→ [Cari opsi yang punya semua perubahan itu]',
+    protocol: 'Tanpa angka besar. Protokol cepat: satu hubungan = satu kalimat, misalnya “cermin kiri–kanan” atau “tambah satu sisi, isi berubah”. Jika hubungannya dua atribut, opsi harus memenuhi dua-duanya. Jangan membalik arah.',
+    exampleId: 'tiu-29',
+    steps: ['A → B = cermin kiri–kanan.', 'C siku diputar 90°; cerminkan kiri–kanan.', 'Hasilnya siku 270° yang bercermin.'],
+    trap: 'Paling sering: menerapkan hubungan ke arah yang salah atau menukar urutan “putar lalu cermin”. Catatan: “putar lalu cermin” tidak sama dengan “cermin lalu putar”.'
+  },
+  {
+    id: 'matriks', group: 'Figural', title: 'Penalaran Matriks', filter: 'tiu-figural', official: 'Figural — penalaran matriks',
+    radar: 'Ciri 3 detik: kotak 3×3, cari baris/kolom yang sudah berisi dua sel. Catat bentuk luar, bentuk dalam, isi, rotasi. Jangan mulai dari diagonal.',
+    flow: '[Input: matriks 3×3]\n→ [Pilih baris dengan 2 sel terisi]\n→ [Tentukan pola baris]\n→ [Cek kolom]\n   ├ bentuk luar mengikuti baris? → tetap per baris\n   ├ bentuk dalam mengikuti kolom? → tetap per kolom\n   └ isi/rotasi berubah? → cek terpisah\n→ [Isi sel kosong]\n→ [Cocokkan opsi]',
+    protocol: 'Tanpa angka besar. Protokol cepat: hitung sisi, cek isi per baris, petakan bentuk luar dan dalam secara terpisah. Kalau dua kotak di baris sudah sama-sama terisi, pola satu baris biasanya langsung terlihat. Coret opsi yang satu atributnya salah.',
+    exampleId: 'tiu-31',
+    steps: ['Bentuk luar tetap per baris: lingkaran, segitiga, persegi.', 'Bentuk dalam berganti per kolom: segitiga, persegi, lingkaran.', 'Sel kosong = persegi luar, lingkaran dalam.'],
+    trap: 'Paling sering: mulai dari diagonal atau mencampur atribut. Jangan terkecoh ukuran; eliminasi opsi yang bentuk luar/dalam atau isinya salah.'
+  }
+];
+
+const PROMPT_GRANDMASTER_TIU = `PERAN & TUJUAN:
+Bertindaklah sebagai Grandmaster & Analis Soal CAT BKN khusus Tes Intelegensia Umum (TIU) CPNS. Tugasmu memetakan pola soal TIU menjadi "SOP Rumus Pasti" yang cepat (target <30 detik/soal), mudah dipahami pemula, dan bebas teori akademik bertele-tele.
+
+ATURAN SUMBER (WAJIB):
+- Gunakan hanya kisi-kisi resmi terbaru (KepmenPANRB 674/2026 atau aturan penggantinya) dan informasi resmi BKN/KemenPANRB.
+- Jangan mengklaim soal sebagai soal resmi/bocoran BKN. BKN tidak mempublikasikan bank soal; simulasi resmi CAT BKN hanya untuk pengenalan aplikasi.
+- Soal latihan harus orisinal dan tidak menyalin bank soal bimbel pihak ketiga.
+
+ATURAN MUTLAK:
+1. Dilarang menghitung dengan cara konvensional/bersusun panjang jika ada trik cepat.
+2. Pakai bahasa sehari-hari yang lugas, padat, dan langsung ke inti rumus.
+3. Setiap soal/materi dibedah dengan 5 bagian berikut:
+   BAGIAN 1: RADAR DETEKSI POLA (CIRI FISIK SOAL)
+   - Sebut kata kunci visual yang pertama harus dilihat dalam 3 detik.
+   BAGIAN 2: DIAGRAM ALUR PANAH (SOP EKSEKUSI PASTI)
+   - Bagan [Input] → [Filter Keputusan] → [Eksekusi Rumus] → [Hasil Akhir], dengan cabang keputusan yang jelas.
+   BAGIAN 3: PROTOKOL ANGKA RAKSASA (PERKALIAN & PEMBAGIAN TINGGI)
+   - Tunjukkan penyederhanaan instan: coret menyilang, pinjam genap (ekor 5 → pinjam 2; ekor 25/75 → pinjam 4), pecah puluhan (ekor 1–3 pecah tambah; 8–9 pecah kurang), pembulatan, dan cek digit terakhir.
+   BAGIAN 4: CONTOH SOAL & EKSEKUSI KILAT (< 30 DETIK)
+   - Beri 1 soal HOTS orisinal yang sesuai aspek resmi, lalu terapkan alur panah.
+   BAGIAN 5: JEBAKAN BKN & TRIK ELIMINASI OPSI
+   - Sebut kesalahan paling sering dan cara mencoret 3–4 opsi yang pasti salah.
+
+INSTRUKSI MULAI:
+Jika aku mengirim teks/gambar soal, langsung bedah dengan 5 bagian di atas. Jika aku hanya menyebut nama subtes (misal: "Pola Angka dalam Kotak", "Perbandingan Kuantitatif", atau "Figural"), buatkan rangkuman semua variasi polanya lebih dahulu, lalu beri 3 soal latihan bertingkat (Mudah → Sedang → HOTS).`;
+
 
 const EXAMPLE_IMPORT_JSON = {
   questions: [
@@ -3672,12 +3844,12 @@ const EXAMPLE_IMPORT_JSON = {
   ]
 };
 
-const PROMPT_RISET = `Kamu adalah Peneliti Soal SKD CPNS BKN, Ahli Strategi Ujian CAT, sekaligus penulis soal HOTS.
+const PROMPT_RISET = `Kamu adalah penulis soal latihan SKD CPNS yang teliti dan ahli strategi ujian CAT.
 
 TUGAS
-1. Cari referensi terbaru kisi-kisi resmi SKD CPNS (KepmenPANRB terbaru) dan pola/field report (FR) soal SKD beberapa tahun terakhir untuk TWK, TIU (deret angka, hitung cepat, perbandingan kuantitatif, silogisme, penalaran induktif, penalaran analitis, figural: serial/analogi/matriks), dan TKP (pelayanan publik, jejaring kerja, sosial budaya, adaptasi TIK, profesionalisme, antiradikalisme).
-2. Buat 5 soal HOTS BARU yang belum ada di bank lokal, dengan 5 opsi (A–E), pembahasan, cara biasa, trik licik/jalan pintas, dan label pola.
-3. Fokus pada pola yang paling sering muncul dan berpotensi keluar. Hindari soal hafalan mentah, soal ambigu, atau lebih dari satu jawaban benar.
+1. Gunakan hanya kisi-kisi resmi terbaru SKD CPNS (KepmenPANRB 674/2026 atau aturan penggantinya) dan informasi resmi BKN/KemenPANRB. Jangan memakai klaim bocoran atau field report sebagai sumber resmi. Cakup aspek TWK, TIU (verbal: silogisme, penalaran induktif, penalaran analitis; numerik: berhitung, deret angka, perbandingan kuantitatif, soal cerita; figural: serial, analogi, penalaran matriks), dan TKP (pelayanan publik, jejaring kerja, sosial budaya, adaptasi TIK, profesionalisme, antiradikalisme).
+2. Buat 5 soal latihan HOTS orisinal yang belum ada di bank lokal, dengan 5 opsi (A–E), pembahasan, cara biasa, trik jalan pintas, dan label pola.
+3. Jangan mengklaim soal sebagai soal resmi BKN dan jangan menyalin bank soal bimbel. Fokus pada aspek resmi dan soal latihan orisinal. Hindari soal hafalan mentah, soal ambigu, atau lebih dari satu jawaban benar.
 4. Utamakan variasi: sertakan minimal satu soal figural (serial/analogi/matriks) dan satu soal operasi hitung campuran + − × ÷ bila memungkinkan.
 
 FORMAT ASLI (untuk TWK/TIU):
@@ -3714,7 +3886,7 @@ Balas HANYA dengan satu objek JSON valid (tanpa teks pembuka/penutup, tanpa mark
     }
   ]
 }
-Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan urutan opsi).`;
+Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan urutan opsi).`;;
 
 
 (function () {
@@ -3730,7 +3902,8 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     { id: 'dashboard', label: 'Dashboard & Roadmap 6 Minggu', short: 'Dashboard', icon: 'grid' },
     { id: 'drill', label: 'Mode Drill Celah Cepat', short: 'Drill', icon: 'target' },
     { id: 'simulasi', label: 'Simulasi CAT BKN', short: 'Simulasi', icon: 'timer' },
-    { id: 'pola', label: 'Bank Pola FR & Trik Licik', short: 'Pola & Trik', icon: 'book' }
+    { id: 'pola', label: 'Bank Pola & Trik Licik', short: 'Pola & Trik', icon: 'book' },
+    { id: 'sop', label: 'SOP TIU', short: 'SOP TIU', icon: 'spark' }
   ];
 
   const ICONS = {
@@ -4065,7 +4238,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     }).join('');
     return '<header class="topbar"><div class="topbar-inner">' +
       '<button type="button" class="brand" data-action="tab" data-tab="dashboard" aria-label="CPNS HOTS Lab — kembali ke dashboard">' +
-        '<span class="brand-mark">⚡</span><span class="brand-text"><strong>CPNS HOTS Lab</strong><small>Riset 2026 · pola &amp; trik licik</small></span>' +
+        '<span class="brand-mark">⚡</span><span class="brand-text"><strong>CPNS HOTS Lab</strong><small>Kisi resmi 2026 · latihan mandiri</small></span>' +
       '</button>' +
       '<nav class="tabs" aria-label="Navigasi utama">' + tabs + '</nav>' +
     '</div></header>';
@@ -4073,8 +4246,8 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
 
   function renderFooter() {
     return '<footer class="footer"><div class="footer-inner">' +
-      '<span>Data belajar tersimpan lokal di browser ini · bukan simulasi resmi CAT BKN.</span>' +
-      '<span>Acuan kisi-kisi: KepmenPANRB 674/2026 · <button type="button" class="link-btn" data-action="tab" data-tab="pola">lihat sumber</button></span>' +
+      '<span>Latihan mandiri · bukan produk resmi BKN. Data belajar tersimpan lokal di browser ini.</span>' +
+      '<span>Acuan: KepmenPANRB 674/2026 · <button type="button" class="link-btn" data-action="tab" data-tab="pola">sumber</button> · <button type="button" class="link-btn" data-action="tab" data-tab="sop">SOP TIU</button></span>' +
     '</div></footer>';
   }
 
@@ -4089,7 +4262,8 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     if (ui.tab === 'dashboard') view = renderDashboard();
     else if (ui.tab === 'drill') view = renderDrill();
     else if (ui.tab === 'simulasi') view = renderSimulation();
-    else view = renderPola();
+    else if (ui.tab === 'pola') view = renderPola();
+    else view = renderSop();
     app.innerHTML = renderTopbar() + '<main class="main">' + view + '</main>' + renderFooter();
   }
 
@@ -4190,15 +4364,16 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       '<section class="hero">' +
         '<div class="hero-top"><span class="kicker">Kisi-kisi resmi 2026 · KepmenPANRB 674/2026</span><span class="pill accent">TWK 30 · TIU 35 · TKP 45</span></div>' +
         '<h1>Paham pola, <span>bukan hafal kunci.</span></h1>' +
-        '<p>Bank HOTS dengan pembahasan, jalan pintas <strong>&lt;20 detik</strong>, simulasi CAT BKN, dan roadmap 6 minggu. Semua dalam satu file yang jalan offline.</p>' +
+        '<p>Latihan HOTS orisinal dengan pembahasan, jalan pintas <strong>&lt;20 detik</strong>, simulasi CAT, dan roadmap 6 minggu. Semua dalam satu file yang jalan offline.</p>' +
         '<div class="hero-actions">' +
           '<button type="button" class="btn btn-primary" data-action="tab" data-tab="drill"><span class="btn-ico">' + ICONS.target + '</span>Mulai Drill Celah</button>' +
           '<button type="button" class="btn btn-ghost" data-action="tab" data-tab="simulasi"><span class="btn-ico">' + ICONS.timer + '</span>Simulasi CAT BKN</button>' +
+          '<button type="button" class="btn btn-ghost" data-action="tab" data-tab="sop"><span class="btn-ico">' + ICONS.spark + '</span>SOP TIU</button>' +
           '<button type="button" class="btn btn-ghost" data-action="tab" data-tab="pola"><span class="btn-ico">' + ICONS.book + '</span>Baca Pola &amp; Trik</button>' +
         '</div>' +
         '<div class="hero-meta"><span><b>' + total + '</b> soal HOTS</span><span><b>' + (DRILL_FILTERS.length - 1) + '</b> filter celah</span><span>Tanpa instalasi</span><span>Data lokal</span></div>' +
       '</section>' +
-      '<div class="notice amber"><strong>Update kisi-kisi 2026:</strong> TIU menegaskan <b>penalaran induktif</b> dan <b>penalaran matriks</b>; TKP menegaskan <b>adaptasi TIK</b>. <button type="button" class="link-btn light" data-action="tab" data-tab="pola">Lihat ringkasan riset →</button></div>' +
+      '<div class="notice amber"><strong>Update kisi-kisi 2026:</strong> TIU menegaskan <b>penalaran induktif</b> dan <b>penalaran matriks</b>; TKP menegaskan <b>adaptasi TIK</b>. <button type="button" class="link-btn light" data-action="tab" data-tab="pola">Lihat ringkasan kisi resmi →</button></div>' +
       '<section class="stats-grid">' + statCards + '</section>' +
       '<section class="section" id="roadmap">' +
         '<div class="section-head"><div><span class="kicker">ROADMAP 6 MINGGU</span><h2>Checklist belajar harian menuju SKD</h2><p class="section-sub">Centang setiap langkah selesai. Buka-tutup minggu untuk melihat rinciannya. Progres tersimpan otomatis.</p></div><button type="button" class="btn btn-ghost btn-sm" data-action="reset-roadmap">Reset roadmap</button></div>' +
@@ -4213,7 +4388,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
         '<div class="howto-grid">' +
           '<div class="howto-card panel"><span class="howto-num">1</span><strong>Drill satu celah</strong><p>Pilih filter, kerjakan tanpa kalkulator. Setelah menjawab, buka <em>Bongkar Trik Licik</em> dan baca kenapa jalan pintasnya bekerja.</p></div>' +
           '<div class="howto-card panel"><span class="howto-num">2</span><strong>Simulasi CAT</strong><p>Kerjakan campur semua subtes dengan timer. Nomor merah = belum dijawab, hijau = sudah. Pembahasan baru muncul setelah selesai.</p></div>' +
-          '<div class="howto-card panel"><span class="howto-num">3</span><strong>Tutup celah terlemah</strong><p>Cek skor per topik, tambahkan bank soal dari riset AI lewat <em>Paste JSON</em>, lalu ulangi filter yang paling lemah.</p></div>' +
+          '<div class="howto-card panel"><span class="howto-num">3</span><strong>Tutup celah terlemah</strong><p>Cek skor per topik, tambahkan bank soal lewat <em>Paste JSON</em>, lalu ulangi filter yang paling lemah.</p></div>' +
         '</div>' +
       '</section>';
   }
@@ -4558,7 +4733,14 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       showToast('Bank soal kosong. Tambahkan soal dulu.');
       return;
     }
+    const nameInput = document.getElementById('simPesertaNama');
+    const numberInput = document.getElementById('simPesertaNomor');
+    const participant = {
+      nama: nameInput ? nameInput.value.trim().slice(0, 60) : '',
+      nomor: numberInput ? numberInput.value.trim().slice(0, 30) : ''
+    };
     ui.sim = {
+      participant: participant,
       questions: questions,
       index: 0,
       answers: new Array(questions.length).fill(null),
@@ -4598,11 +4780,11 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
 
   function renderSimPrestart() {
     const p = simPreview();
-    return '<section class="page-head"><div><span class="kicker">SIMULASI CAT BKN</span><h1 class="page-title">Rasakan ritme ujian aslinya.</h1><p class="page-desc">Mode ujian campur semua subtes dengan timer hitung mundur, navigasi nomor merah/hijau, dan pembahasan yang baru terbuka setelah selesai.</p></div></section>' +
+    return '<section class="page-head"><div><span class="kicker">SIMULASI CAT · LATIHAN MANDIRI</span><h1 class="page-title">Rasakan ritme CAT BKN.</h1><p class="page-desc">Mode ujian campur semua subtes dengan timer hitung mundur, navigasi nomor merah/hijau, dan pembahasan yang baru terbuka setelah selesai.</p></div></section>' +
       '<div class="sim-start panel">' +
         '<div class="sim-start-main">' +
-          '<span class="kicker">ATURAN RESMI</span>' +
-          '<h2>110 soal · 100 menit · CAT BKN</h2>' +
+          '<span class="kicker">KETENTUAN SKD 2026</span>' +
+          '<h2>110 soal · 100 menit · format CAT</h2>' +
           '<ul class="rules-list">' +
             '<li><strong>Komposisi:</strong> TWK 30 · TIU 35 · TKP 45.</li>' +
             '<li><strong>Penilaian:</strong> TWK/TIU benar +5, salah/kosong 0; TKP tiap opsi 1–5, kosong 0.</li>' +
@@ -4612,11 +4794,21 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
           '<div class="sim-note">Bank saat ini: <strong>' + p.bankCount + ' soal</strong> (TWK ' + p.counts.TWK + ' · TIU ' + p.counts.TIU + ' · TKP ' + p.counts.TKP + '). ' +
             (p.full ? 'Simulasi akan mengambil komposisi 110 soal.' : 'Simulasi ringkas memakai semua soal yang tersedia dengan waktu proporsional 100 menit/110 soal. Tambah bank sampai ≥110 soal untuk mode penuh.') +
           '</div>' +
+          '<div class="sim-official">' +
+            '<strong>Fasilitas resmi BKN</strong>' +
+            '<p>Simulasi ini latihan mandiri — soal dan pembahasannya orisinal, bukan soal resmi BKN. Untuk mencoba tampilan CAT resmi, buka <a href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer">cat.bkn.go.id/simulasi</a> (perlu akun; tidak memuat substansi soal ujian).</p>' +
+          '</div>' +
         '</div>' +
         '<div class="sim-start-side">' +
           '<div class="mini-card accent"><span>Simulasi yang akan berjalan</span><strong>' + p.n + ' soal · ' + p.minutes + ' menit</strong><small>' + (p.full ? 'Komposisi 30/35/45 bila tersedia' : 'Sisa waktu dihitung mundur') + '</small></div>' +
+          '<div class="sim-identity">' +
+            '<div class="sim-identity-head"><span>KARTU PESERTA</span><small>Opsional · hanya tampil di layar</small></div>' +
+            '<label class="sim-field"><span>Nama peserta</span><input id="simPesertaNama" type="text" maxlength="60" autocomplete="off" placeholder="Nama kamu"></label>' +
+            '<label class="sim-field"><span>Nomor peserta</span><input id="simPesertaNomor" type="text" maxlength="30" autocomplete="off" placeholder="Mis. 2026-001"></label>' +
+          '</div>' +
           '<button type="button" class="btn btn-primary btn-lg" data-action="start-sim">Mulai Simulasi CAT →</button>' +
           '<p class="hint">Jangan refresh halaman saat simulasi berjalan. Jawaban terkumpul otomatis saat waktu habis.</p>' +
+          '<a class="btn btn-ghost btn-sm" href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer">Buka Simulasi Resmi CAT BKN ↗</a>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-action="open-import">+ Tambah Bank Soal (Paste JSON)</button>' +
         '</div>' +
       '</div>';
@@ -4646,7 +4838,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     const isSvgOptions = optionsAreSvg(q);
     return '<div class="sim-shell">' +
       '<header class="sim-top">' +
-        '<div class="sim-brand"><span class="sim-logo">CAT</span><span><strong>SIMULASI CAT BKN</strong><small>SKD CPNS 2026 · ' + n + ' soal</small></span></div>' +
+        '<div class="sim-brand"><span class="sim-logo">CAT</span><span><strong>SIMULASI CAT BKN</strong><small>Latihan mandiri · ' + n + ' soal' + (sim.participant && sim.participant.nama ? ' · ' + esc(sim.participant.nama) + (sim.participant.nomor ? ' (' + esc(sim.participant.nomor) + ')' : '') : '') + '</small></span></div>' +
         '<div class="sim-clock' + (remaining <= 300 ? ' warn' : '') + '"><span>Sisa waktu</span><strong id="simClock">' + fmtClock(remaining) + '</strong></div>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-action="sim-exit">Keluar</button>' +
       '</header>' +
@@ -4841,7 +5033,9 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       '</details>';
     }).join('');
 
-    return '<section class="page-head"><div><span class="kicker">HASIL SIMULASI CAT BKN</span><h1 class="page-title">Skor dan peta waktumu.</h1><p class="page-desc">Simulasi ' + s.totalQuestions + ' soal · ' + fmtDuration(s.elapsedSec) + ' dari ' + fmtDuration(s.durationSec) + (s.autoSubmitted ? ' · waktu habis' : '') + '.</p></div>' +
+    const participant = sim.participant || {};
+    const participantLabel = participant.nama ? 'Peserta: ' + esc(participant.nama) + (participant.nomor ? ' · No. ' + esc(participant.nomor) : '') + ' · ' : '';
+    return '<section class="page-head"><div><span class="kicker">HASIL SIMULASI CAT · LATIHAN MANDIRI</span><h1 class="page-title">Skor dan peta waktumu.</h1><p class="page-desc">' + participantLabel + 'Simulasi ' + s.totalQuestions + ' soal · ' + fmtDuration(s.elapsedSec) + ' dari ' + fmtDuration(s.durationSec) + (s.autoSubmitted ? ' · waktu habis' : '') + '.</p></div>' +
         '<div class="page-actions"><button type="button" class="btn btn-primary" data-action="sim-restart">Simulasi Baru</button><button type="button" class="btn btn-ghost" data-action="tab" data-tab="dashboard">Dashboard</button></div></section>' +
       '<section class="sim-result-head panel">' +
         '<div class="result-score"><span class="kicker">SKOR TOTAL</span><strong>' + s.totalPoints + '<small>/' + s.maxPoints + '</small></strong><span class="result-pct">' + pct + '%</span></div>' +
@@ -4853,7 +5047,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
   }
 
   /* ============================================================
-     Bank Pola FR & Trik Licik
+     Bank Pola & Trik Licik
      ============================================================ */
 
   function renderPatternCard(card) {
@@ -4870,21 +5064,95 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
   function renderPola() {
     const sections = POLA_SECTIONS.map(function (sec) {
       return '<section class="pola-section" id="pola-' + sec.id + '">' +
-        '<div class="section-head"><div><span class="kicker">' + (sec.id === 'resmi' ? 'RISET &amp; ATURAN' : 'POLA &amp; TRIK') + '</span><h2>' + esc(sec.title) + '</h2><p class="section-sub">' + esc(sec.sub) + '</p></div></div>' +
+        '<div class="section-head"><div><span class="kicker">' + (sec.id === 'resmi' ? 'ATURAN &amp; SUMBER RESMI' : 'POLA &amp; TRIK') + '</span><h2>' + esc(sec.title) + '</h2><p class="section-sub">' + esc(sec.sub) + '</p></div></div>' +
         '<div class="pattern-grid">' + sec.cards.map(renderPatternCard).join('') + '</div>' +
       '</section>';
     }).join('');
     const sourceItems = SOURCES.map(function (s, i) {
       return '<li class="source-item"><span class="source-num">' + (i + 1) + '</span><div><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a><p>' + esc(s.note) + '</p></div></li>';
     }).join('');
-    return '<section class="page-head"><div><span class="kicker">BANK POLA FR &amp; TRIK LICIK</span><h1 class="page-title">Pola yang berulang, trik yang bisa dipakai.</h1><p class="page-desc">Ringkasan kisi-kisi resmi 2026, kecenderungan FR (field report) publik, dan jalan pintas per jenis soal. Semua terhubung ke drill.</p></div>' +
-      '<div class="page-actions"><button type="button" class="btn btn-primary btn-sm" data-action="open-prompt">Copy Prompt Riset Soal Baru</button><button type="button" class="btn btn-ghost btn-sm" data-action="open-import">+ Tambah Bank Soal (Paste JSON)</button></div></section>' +
+    return '<section class="page-head"><div><span class="kicker">BANK POLA &amp; TRIK LICIK</span><h1 class="page-title">Pola yang berulang, trik yang bisa dipakai.</h1><p class="page-desc">Ringkasan aspek resmi kisi-kisi 2026, panduan pola, dan jalan pintas per jenis soal. Semua terhubung ke drill. Contoh soal adalah latihan orisinal, bukan soal resmi BKN.</p></div>' +
+      '<div class="page-actions"><button type="button" class="btn btn-primary btn-sm" data-action="open-prompt">Copy Prompt Soal Baru</button><button type="button" class="btn btn-ghost btn-sm" data-action="open-import">+ Tambah Bank Soal (Paste JSON)</button></div></section>' +
       '<div class="bank-meta"><span>Bank aktif: <strong>' + getBank().length + ' soal</strong></span><span>' + state.customQuestions.length + ' tambahan</span><button type="button" class="link-btn" data-action="scroll-bank-sources">Lihat sumber &amp; disclaimer</button></div>' +
       sections +
-      '<section class="pola-section" id="sumber"><div class="section-head"><div><span class="kicker">SUMBER &amp; DISCLAIMER</span><h2>Dari mana pola ini disusun?</h2><p class="section-sub">Diakses 15 Desember 2026. FR adalah laporan peserta di media/portal, bukan soal resmi atau bocoran.</p></div></div>' +
+      '<section class="pola-section" id="sumber"><div class="section-head"><div><span class="kicker">SUMBER &amp; DISCLAIMER</span><h2>Sumber resmi &amp; batas data</h2><p class="section-sub">Diakses 22 Desember 2026. Semua tautan mengarah ke kanal resmi pemerintah; BKN tidak mempublikasikan bank soal.</p></div></div>' +
         '<div class="panel sources-panel"><ol class="source-list">' + sourceItems + '</ol>' +
-        '<div class="notice"><strong>Disclaimer:</strong> aplikasi ini alat latihan mandiri, bukan simulasi resmi CAT BKN. Kisi-kisi resmi tetap merujuk KepmenPANRB 674/2026. Pola FR bisa berubah setiap periode seleksi.</div>' +
+        '<div class="notice"><strong>Disclaimer:</strong> aplikasi ini alat latihan mandiri, bukan produk atau simulasi resmi BKN. Soal dan pembahasan disusun orisinal berdasarkan kisi-kisi resmi KepmenPANRB 674/2026. Untuk mencoba fasilitas resmi, buka <a href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer">Simulasi CAT BKN</a>.</div>' +
         '</div></section>';
+  }
+
+  function renderSop() {
+    const numberKit = [
+      ['CORET MENYILANG', 'Coret faktor yang sama antara atas dan bawah sebelum mengalikan. Contoh: 3/5 × 5/8 → 5 dicoret → 3/8.'],
+      ['PINJAM GENAP', 'Ekor 5 → pinjam 2 (35 = 70 ÷ 2). Ekor 25/75 → pinjam 4 (25 = 100 ÷ 4; 75 = 300 ÷ 4).'],
+      ['PECAH PULUHAN', 'Ekor 1–3 pecah tambah: 23 = 20 + 3. Ekor 8–9 pecah kurang: 39 = 40 − 1.'],
+      ['PEMBULATAN & SATUAN', 'Bulatkan ke 10/100 lalu koreksi (99 × 6 = 600 − 6). Cek digit terakhir opsi untuk eliminasi.']
+    ].map(function (k) {
+      return '<div class="sop-kit-card"><span>' + k[0] + '</span><p>' + k[1] + '</p></div>';
+    }).join('');
+
+    const groupLabels = {
+      Numerik: 'Numerik — hitung, deret, banding',
+      Verbal: 'Verbal — logika dan analitis',
+      Figural: 'Figural — gambar dan pola'
+    };
+    let cardIndex = 0;
+
+    function renderSopCard(s) {
+      const idx = cardIndex++;
+      const q = getBank().find(function (item) { return item.id === s.exampleId; });
+      let example = '';
+      if (q) {
+        example = '<div class="sop-example">' +
+          '<span class="sop-example-tag">CONTOH HOTS · LATIHAN ORISINAL</span>' +
+          '<p class="sop-question">' + esc(q.q) + '</p>' +
+          (q.figure ? '<div class="question-figure sop-figure">' + q.figure + '</div>' : '') +
+          '<p class="sop-answer">Jawaban: <strong>' + optionDisplay(q, q.answer) + '</strong></p>' +
+        '</div>';
+      } else {
+        example = '<p class="sop-text">Contoh untuk pola ini belum ada di bank.</p>';
+      }
+      return '<details class="sop-card panel" id="sop-' + s.id + '"' + (idx === 0 ? ' open' : '') + '>' +
+        '<summary>' +
+          '<div class="sop-summary-main"><span class="sop-group ' + s.group.toLowerCase() + '">' + esc(s.group) + '</span><strong>' + esc(s.title) + '</strong><span class="sop-aspect">' + esc(s.official) + '</span></div>' +
+          '<span class="sop-arrow" aria-hidden="true">＋</span>' +
+        '</summary>' +
+        '<div class="sop-body">' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 1 — RADAR DETEKSI POLA <span>(CIRI FISIK SOAL)</span></div><p class="sop-text">' + esc(s.radar) + '</p></div>' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 2 — DIAGRAM ALUR PANAH <span>(SOP EKSEKUSI PASTI)</span></div><pre class="sop-flow">' + esc(s.flow) + '</pre></div>' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 3 — PROTOKOL ANGKA RAKSASA <span>(PERKALIAN &amp; PEMBAGIAN TINGGI)</span></div><p class="sop-text">' + esc(s.protocol) + '</p></div>' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 4 — CONTOH SOAL &amp; EKSEKUSI KILAT <span>(&lt; 30 DETIK)</span></div>' + example + '<p class="sop-steps-title">Eksekusi kilat:</p><ol class="sop-steps">' + s.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol></div>' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 5 — JEBAKAN BKN &amp; TRIK ELIMINASI OPSI</div><p class="sop-text">' + esc(s.trap) + '</p></div>' +
+          '<div class="sop-card-foot"><button type="button" class="btn btn-primary btn-sm" data-action="jump-drill" data-filter="' + s.filter + '">Drill pola ini →</button><span class="hint">Latihan orisinal · bukan soal resmi BKN.</span></div>' +
+        '</div>' +
+      '</details>';
+    }
+
+    const groups = ['Numerik', 'Verbal', 'Figural'].map(function (group) {
+      const items = SOP_TIU.filter(function (s) { return s.group === group; });
+      const cards = items.map(renderSopCard).join('');
+      return '<section class="sop-group-section">' +
+        '<div class="section-head"><div><span class="kicker">' + group.toUpperCase() + ' · ' + items.length + ' POLA</span><h2>' + groupLabels[group] + '</h2></div></div>' +
+        '<div class="sop-list">' + cards + '</div>' +
+      '</section>';
+    }).join('');
+
+    const promptBlock = '<section class="sop-prompt-wrap">' +
+      '<div class="section-head"><div><span class="kicker">PROMPT ANALISIS</span><h2>Prompt Grandmaster TIU</h2><p class="section-sub">Bisa disalin ke AI lain. Aturan sumber resmi dan larangan mengklaim soal bocoran sudah dimasukkan.</p></div></div>' +
+      '<details class="sop-prompt panel"><summary><span>Lihat / salin prompt lengkap</span><span class="sop-arrow" aria-hidden="true">＋</span></summary>' +
+        '<div class="sop-prompt-body"><pre class="sop-prompt-text" id="sopPromptText">' + esc(PROMPT_GRANDMASTER_TIU) + '</pre>' +
+        '<div class="modal-tools"><button type="button" class="btn btn-primary btn-sm" data-action="copy-sop-prompt">Salin Prompt TIU</button><span class="hint">Atau pilih teks di atas lalu Ctrl+C.</span></div></div>' +
+      '</details>' +
+    '</section>';
+
+    return '<section class="page-head"><div><span class="kicker">SOP RUMUS PASTI TIU</span><h1 class="page-title">Satu soal, lima langkah, target &lt;30 detik.</h1><p class="page-desc">Kerangka latihan praktis TIU: radar pola, alur eksekusi, protokol angka, contoh HOTS orisinal, dan trik eliminasi. Aspek mengacu kisi resmi 2026 — bukan soal resmi BKN.</p></div>' +
+        '<div class="page-actions"><a class="btn btn-ghost btn-sm" href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer">Simulasi resmi CAT BKN ↗</a></div></section>' +
+      '<div class="notice"><strong>Batas resmi:</strong> BKN tidak mempublikasikan bank soal; simulasi resmi CAT BKN pun tidak berisi substansi soal ujian. Semua contoh di sini adalah latihan orisinal. Label “jebakan BKN” berarti jebakan umum pada tipe soal, bukan data internal BKN.</div>' +
+      '<div class="sop-kit">' + numberKit + '</div>' +
+      groups +
+      '<div class="notice amber"><strong>Istilah:</strong> “Pola Angka dalam Kotak” tidak tercantum sebagai nama aspek resmi; itu variasi latihan numerik. Prinsipnya ada di kartu Deret Angka, Berhitung, dan Perbandingan Kuantitatif.</div>' +
+      promptBlock +
+      '<div class="sop-footer-note"><strong>Acuan resmi:</strong> KepmenPANRB 674/2026 · <a href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer">Simulasi CAT BKN</a> · <a href="https://cat.bkn.go.id/faq?page=20" target="_blank" rel="noopener noreferrer">FAQ CAT BKN</a> · <button type="button" class="link-btn" data-action="tab" data-tab="pola">Daftar sumber lengkap →</button></div>';
   }
 
   /* ============================================================
@@ -4914,8 +5182,8 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     openModal(
       '<div class="modal-head"><div><span class="kicker">BANK SOAL MANDIRI</span><h2 class="modal-title">+ Tambah Bank Soal (Paste JSON)</h2></div><button type="button" class="modal-close" data-action="close-modal" aria-label="Tutup">✕</button></div>' +
       '<div class="modal-body">' +
-        '<p class="modal-note">Tempel JSON berisi soal baru dari hasil riset AI. Soal akan disimpan di browser ini dan langsung masuk ke filter drill serta simulasi.</p>' +
-        '<div class="modal-tools"><button type="button" class="btn btn-ghost btn-xs" data-action="fill-example">Isi Contoh JSON</button><button type="button" class="btn btn-ghost btn-xs" data-action="open-prompt">Copy Prompt Riset Soal Baru</button></div>' +
+        '<p class="modal-note">Tempel JSON berisi soal baru dari AI. Soal akan disimpan di browser ini dan langsung masuk ke filter drill serta simulasi.</p>' +
+        '<div class="modal-tools"><button type="button" class="btn btn-ghost btn-xs" data-action="fill-example">Isi Contoh JSON</button><button type="button" class="btn btn-ghost btn-xs" data-action="open-prompt">Copy Prompt Soal Baru</button></div>' +
         '<textarea id="importTextarea" class="modal-textarea" spellcheck="false" placeholder="Tempel JSON di sini ..."></textarea>' +
         '<div class="form-message" id="importMessage" role="status"></div>' +
         '<details class="schema-details"><summary>Aturan &amp; tag yang diizinkan</summary>' +
@@ -4942,7 +5210,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
   function openPromptModal(autoCopy) {
     ui.modal = { type: 'prompt' };
     openModal(
-      '<div class="modal-head"><div><span class="kicker">RISET SOAL BARU</span><h2 class="modal-title">Copy Prompt Riset Soal Baru</h2></div><button type="button" class="modal-close" data-action="close-modal" aria-label="Tutup">✕</button></div>' +
+      '<div class="modal-head"><div><span class="kicker">PROMPT SOAL BARU</span><h2 class="modal-title">Copy Prompt Soal Baru</h2></div><button type="button" class="modal-close" data-action="close-modal" aria-label="Tutup">✕</button></div>' +
       '<div class="modal-body">' +
         '<p class="modal-note">Tempel prompt ini ke AI yang punya akses pencarian web. Minta ia membalas dengan JSON, lalu tempel JSON-nya di menu <strong>+ Tambah Bank Soal (Paste JSON)</strong>.</p>' +
         '<textarea id="promptTextarea" class="modal-textarea prompt-textarea" readonly spellcheck="false">' + esc(PROMPT_RISET) + '</textarea>' +
@@ -4987,7 +5255,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     ta.select();
     copyText(ta.value).then(function (ok) {
       if (msg) msg.textContent = ok ? 'Prompt tersalin ke clipboard. Tempel di AI kamu.' : 'Clipboard diblokir browser. Teks sudah dipilih — tekan Ctrl+C untuk menyalin.';
-      if (ok && showMessage) showToast('Prompt riset soal tersalin.');
+      if (ok && showMessage) showToast('Prompt soal tersalin.');
     });
   }
 
@@ -5158,7 +5426,9 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
         window.scrollTo(0, 0);
       }
     } else if (action === 'sim-restart') {
-      startSimulation();
+      ui.sim = null;
+      renderApp();
+      window.scrollTo(0, 0);
     } else if (action === 'open-import') {
       openImportModal();
     } else if (action === 'open-prompt') {
@@ -5171,6 +5441,22 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       importFromTextarea();
     } else if (action === 'copy-prompt') {
       copyPrompt(true);
+    } else if (action === 'copy-sop-prompt') {
+      copyText(PROMPT_GRANDMASTER_TIU).then(function (ok) {
+        if (ok) { showToast('Prompt Grandmaster TIU tersalin.'); return; }
+        const details = document.querySelector('.sop-prompt');
+        const pre = document.getElementById('sopPromptText');
+        if (details && pre) {
+          details.open = true;
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          pre.scrollIntoView({ block: 'center' });
+        }
+        showToast('Clipboard diblokir. Teks prompt sudah dipilih — tekan Ctrl+C.');
+      });
     } else if (action === 'clear-custom') {
       clearCustomQuestions();
     } else if (action === 'reset-roadmap') {
@@ -5286,6 +5572,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
 
   
 
+  
   </script>
 </body>
 </html>

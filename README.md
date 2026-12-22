@@ -18,7 +18,7 @@ Setelah terhubung, setiap push ke branch `main` di GitHub akan otomatis dideploy
 | Mode | Isi | Akses |
 |---|---|---|
 | **CPNS Speed Lab** | 122 soal (TWK 25, TIU 73, TKP 24), 20 kategori, soal figural SVG, tema Nyaman Mata | Menu **Dashboard / TWK / TIU / TKP / Trik Kilat / Statistik** |
-| **CPNS HOTS Lab 2026** | 125 soal HOTS (TWK 30, TIU 50, TKP 45), roadmap 6 minggu, drill trik licik, simulasi CAT BKN 110 soal, bank pola, import JSON | Menu **HOTS Lab** di kanan atas (`index.html#/hots`) |
+| **CPNS HOTS Lab 2026** | 125 soal latihan HOTS orisinal (TWK 30, TIU 50, TKP 45), roadmap 6 minggu, drill trik licik, **SOP Rumus Pasti TIU**, simulasi CAT latihan 110 soal/100 menit, bank pola & sumber resmi, import JSON | Menu **HOTS Lab** di kanan atas (`index.html#/hots`) |
 
 `index.html` sudah mandiri (CSS, JavaScript, Speed Lab, HOTS Lab, dan gambar SVG semuanya tertanam di file itu). Tidak perlu instalasi, akun, atau internet. File `latihan-cpns.html` tetap disimpan sebagai salinan mandiri mode HOTS, sedangkan folder `js/` dan `css/` adalah sumber Speed Lab — semuanya opsional untuk dibuka.
 
@@ -63,7 +63,7 @@ Total **122 soal** dalam **20 kategori**.
 
 ## B. Mode CPNS HOTS Lab 2026
 
-Aplikasi latihan HOTS dengan bank soal lebih besar, roadmap, simulasi CAT, dan import soal dari hasil riset AI.
+Aplikasi latihan HOTS orisinal dengan bank soal lebih besar, SOP Rumus Pasti TIU, roadmap, simulasi CAT latihan, dan import soal bantuan AI. Aspek materi mengikuti kisi-kisi resmi 2026 (KepmenPANRB 674/2026); **soal di aplikasi ini bukan soal resmi BKN**.
 
 ### Cara membuka
 
@@ -91,13 +91,14 @@ Semua tambahan TWK/TKP digabung ke bank yang sama di dalam aplikasi; tidak ada f
 - **Timer per soal** — berjalan saat soal tampil; setelah dijawab muncul penanda cepat jika **<30 detik** (Kilat <20 dtk / Cepat <30 dtk).
 - **Tombol "Bongkar Trik Licik (< 20 Detik)"** — membandingkan **Cara Biasa** vs **Trik Licik** untuk setiap soal di Mode Drill. Di Simulasi CAT, trik sengaja disembunyikan selama ujian dan baru muncul di review hasil.
 - **Skor BKN** — TWK/TIU benar +5, salah/kosong 0; TKP menampilkan bobot 1–5 di semua opsi setelah dijawab dan menandai opsi terbaik.
-- **Simulasi CAT BKN** — semua subtes dalam satu sesi (diacak di dalam tiap subtes lalu diurutkan TWK → TIU → TKP seperti SKD), timer hitung mundur, navigasi nomor **merah = belum dijawab** dan **hijau = sudah dijawab**, jawaban bisa diubah, selesai otomatis saat waktu habis, lalu skor per subtes + review lengkap.
+- **SOP Rumus Pasti TIU** — tab baru berisi 10 kartu pola (4 numerik, 3 verbal, 3 figural) dengan **5 bagian wajib**: radar deteksi pola, diagram alur panah, protokol angka raksasa, contoh HOTS orisinal + eksekusi <30 detik, dan jebakan + trik eliminasi opsi. Dilengkapi kit angka (coret menyilang, pinjam genap, pecah puluhan, pembulatan & cek satuan), tombol Drill per pola, dan **Prompt Grandmaster TIU** yang bisa disalin.
+- **Simulasi CAT (latihan mandiri)** — semua subtes dalam satu sesi (diacak di dalam tiap subtes lalu diurutkan TWK → TIU → TKP seperti SKD), timer hitung mundur, navigasi nomor **merah = belum dijawab** dan **hijau = sudah dijawab**, jawaban bisa diubah, selesai otomatis saat waktu habis, lalu skor per subtes + review lengkap. Ada **Kartu Peserta** opsional (nama/nomor peserta hanya tampil di layar lokal), tautan ke **Simulasi resmi CAT BKN**, dan label latihan mandiri. "Simulasi Baru" kembali ke layar persiapan.
   - Bank 125 soal → simulasi penuh **110 soal · 100 menit** dengan kuota **TWK 30 / TIU 35 / TKP 45**. Karena bank TIU berisi 50 soal, simulasi memilih 35 soal TIU secara acak; soal TIU lainnya tetap bisa dilatih di Mode Drill.
   - Hasil simulasi menampilkan skor per subtes dan perbandingan dengan ambang batas resmi 2026: **TWK 65, TIU 80, TKP 166**.
-- **Bank Pola FR & Trik Licik** — 37 kartu ringkasan pola + trik per subtes, termasuk perubahan kisi-kisi 2026 dan 10 sumber riset.
+- **Bank Pola & Trik Licik** — 37 kartu ringkasan pola + trik per subtes, termasuk perubahan kisi-kisi 2026, batas data resmi, dan **6 sumber resmi** (KepmenPANRB 674/2026, simulasi CAT BKN, FAQ CAT BKN, rilis BKN soal bimbel, panduan CAT BKN, SSCASN).
 - **Panduan Pola Gambar & Pola Operasi (+ − × ÷)** — 11 kartu baru: 4 lapis membaca gambar, 6 mesin pola serial, analogi, matriks 9 kotak, rotasi vs pencerminan, serta peta tambah/kurang, kali/bagi, kombinasi (×2−3, ÷2+8, +6×2), urutan operasi, dan kapan berhenti menghitung untuk eliminasi.
 - **Soal figural & operasi baru** — 17 soal figural (serial, analogi, penalaran matriks) dengan rotasi, pencerminan, pergantian isi, siklus berulang, dua deret selang-seling, bentuk bersarang, dan matriks multi-atribut; 15 soal operasi hitung campuran yang bisa di-drill lewat filter **TIU Pola Operasi (+ − × ÷)**.
-- **+ Tambah Bank Soal (Paste JSON)** — tempel bank soal baru dari hasil riset AI; langsung masuk ke filter drill dan simulasi. Tersedia tombol **Copy Prompt Riset Soal Baru**, **Isi Contoh JSON**, validasi, deteksi duplikat, dan hapus bank tambahan.
+- **+ Tambah Bank Soal (Paste JSON)** — tempel bank soal latihan orisinal baru dari bantuan AI; langsung masuk ke filter drill dan simulasi. Tersedia tombol **Copy Prompt Soal Baru**, **Isi Contoh JSON**, validasi, deteksi duplikat, dan hapus bank tambahan.
 - **Penyimpanan lokal** — progres roadmap, statistik drill, riwayat simulasi, dan bank tambahan tersimpan di browser.
 - **Pintasan keyboard** — angka `1–5` menjawab opsi di drill/simulasi, panah kiri/kanan untuk pindah nomor saat simulasi, `Enter` untuk lanjut di drill.
 
@@ -132,22 +133,18 @@ Bentuk yang diterima: `{ "questions": [ ... ] }` atau array soal langsung. Field
 
 Contoh lengkap ada di tombol **Isi Contoh JSON** di dalam modal import.
 
-### Acuan riset
+### Acuan resmi
 
-Disusun dari pencarian web pada **15 Desember 2026**:
+Disusun dari kanal resmi pemerintah, diakses **22 Desember 2026**:
 
 - **KepmenPANRB 674/2026** — [JDIH Kementerian PANRB](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140): format SKD 110 soal (TWK 30, TIU 35, TKP 45), 100 menit, penilaian, dan ambang batas 2026.
-- [detikEdu — SKD CPNS 2026: Durasi, Materi, Jumlah Soal, dan Pembobotan](https://www.detik.com/edu/detikpedia/d-8781715/skd-cpns-2026-durasi-materi-jumlah-soal-dan-pembobotan): rincian materi TWK/TIU/TKP 2026 termasuk TIK.
-- [Kompas.com — Daftar Materi SKD CPNS 2026 Resmi Diumumkan](https://www.kompas.com/tren/read/2026/11/26/130000365/daftar-materi-skd-cpns-2026-resmi-diumumkan-apa-saja-isinya-): rumusan aspek terbaru.
-- [Ambis.id — Fakta SKD CPNS: Format, Nilai, dan Ambang Batas 2021–2026](https://ambis.id/fakta/skd-cpns): tabel nilai ambang batas dan perubahan tahun.
-- [BKN — Buku Panduan Penggunaan Aplikasi CAT (PDF)](https://www.bkn.go.id/wp-content/uploads/2020/05/2.-Buku-Panduan-utk-Panitia-Instansi-v2.pdf): warna navigasi nomor soal.
-- [Berita DIY — FR SKD CPNS Hari 1 hingga 6 Oktober 2024](https://beritadiy.pikiran-rakyat.com/citizen/pr-708695053/fr-skd-cpns-hari-1-hingga-6-di-oktober-2024-ini-field-report-soal-bocoran-skd-twk-tiu-dan-tkp-yang-keluar?page=all): rangkuman field report peserta.
-- [Tribun Jatim — Kisi-kisi dan Pembahasan Soal TIU Deret Angka dan Verbal Analogi](https://jatim.tribunnews.com/2024/10/01/kisi-kisi-dan-pembahasan-soal-tiu-deret-angka-dan-verbal-analogi-paling-sulit-dalam-skd-cpns-2024?page=all): contoh pola deret angka 2024.
-- [Kompasiana — Bocoran Soal TIU Numerik CPNS 2025 yang Sering Muncul](https://www.kompasiana.com/jiansafitri2898/68ae7dccc925c45b74762e82/terbongkar-bocoran-soal-tiu-numerik-cpns-2025-yang-sering-muncul?page=all): artikel komunitas untuk petunjuk pola.
-- [AyoJakarta — Strategi Figural dan Figural 9 Kotak](https://www.ayojakarta.com/news/0315403/pasti-keluar-di-tiu-ini-strategi-jitu-mengerjakan-soal-figural-dan-figural-9-kotak-yang-sering-muncul-dalam-skd-cpns-2024): tips eliminasi figural dari FR.
-- [Tribun Timur — Kisi-kisi Soal SKD Berubah di CPNS 2026](https://makassar.tribunnews.com/news/1859694/kisi-kisi-soal-skd-berubah-di-cpns-2026-ini-perbedaannya-dibanding-cpns-2024): ringkasan perubahan penalaran induktif, matriks, dan TIK.
+- [BKN — Simulasi CAT BKN (resmi)](https://cat.bkn.go.id/simulasi): fasilitas resmi untuk mengenal tampilan dan mekanisme CAT; perlu akun dan tidak berisi substansi soal ujian.
+- [BKN — FAQ CAT](https://cat.bkn.go.id/faq?page=20): BKN menegaskan simulasi hanya untuk pengenalan aplikasi, bukan bank soal.
+- [BKN — Tidak Ada Bimbel CPNS yang Terkait dengan BKN](https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/): rilis 15 Desember 2026 yang meminta pelamar mewaspadai bocoran dan janji kelulusan.
+- [BKN — Buku Panduan Penggunaan Aplikasi CAT (PDF)](https://www.bkn.go.id/wp-content/uploads/2020/05/2.-Buku-Panduan-utk-Panitia-Instansi-v2.pdf): panduan umum CAT; warna navigasi nomor soal.
+- [BKN — Portal SSCASN](https://sscasn.bkn.go.id/): kanal resmi pendaftaran seleksi ASN.
 
-**Catatan:** FR (field report) adalah laporan peserta di media/portal, bukan soal resmi atau bocoran. Pola FR digunakan untuk mengenali kecenderungan, bukan menjamin soal keluar. Kisi-kisi resmi tetap mengacu pada KepmenPANRB terbaru. Aplikasi ini alat latihan mandiri, bukan simulasi resmi CAT BKN.
+**Batas data resmi:** BKN tidak mempublikasikan bank soal SKD. Simulasi resmi CAT BKN sekadar pengenalan aplikasi dan tidak berisi substansi soal yang diujikan. Karena itu, seluruh soal, contoh, dan pembahasan di aplikasi ini adalah **latihan mandiri orisinal berdasarkan aspek kisi-kisi resmi** — bukan soal resmi, bocoran, atau salinan bank soal bimbel. Label "jebakan BKN" di SOP TIU adalah sebutan untuk jebakan umum pada tipe soal, bukan data internal BKN. Aplikasi ini bukan produk atau simulasi resmi BKN.
 
 ---
 
@@ -171,6 +168,6 @@ js/app.js             Sumber logika Speed Lab
 ## Catatan penting
 
 - Kisi-kisi dan ambang batas resmi bisa berubah; selalu cek pengumuman BKN/instansi tahun berjalan.
-- Kedua mode adalah media latihan mandiri, **bukan** simulasi resmi CAT BKN dan tidak berisi soal bocoran.
+- Kedua mode adalah media latihan mandiri, **bukan** produk/simulasi resmi BKN. BKN tidak mempublikasikan bank soal; semua soal adalah latihan orisinal.
 - Kunci TKP adalah interpretasi prinsip pelayanan/profesionalisme yang umum dipakai, bukan kunci resmi dari lembaga.
 - Semua gambar figural dibuat dengan SVG lokal, jadi tetap tampil tanpa internet.
