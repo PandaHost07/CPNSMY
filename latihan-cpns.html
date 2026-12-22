@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CPNS HOTS Lab 2026 — Latihan SKD Mandiri</title>
-  <meta name="description" content="Latihan mandiri SKD CPNS 2026: 125 soal HOTS orisinal (TWK 30, TIU 50, TKP 45), roadmap 6 minggu, SOP Rumus Pasti TIU, simulasi CAT 110 soal/100 menit, bank pola & sumber resmi, dan import JSON.">
+  <meta name="description" content="Latihan mandiri SKD CPNS 2026: 125 soal HOTS orisinal (TWK 30, TIU 50, TKP 45), petunjuk cari pola tiap soal, riwayat latihan persisten, SOP Rumus Pasti TIU, roadmap 6 minggu, simulasi CAT 110 soal/100 menit, sumber resmi BKN, import JSON.">
   <meta name="theme-color" content="#070b14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235eead4'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' text-anchor='middle' fill='%23041018' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E">
   <style>
+
 
 
 
@@ -1219,6 +1220,32 @@ body.modal-open { overflow: hidden; }
 .sim-field input:focus { border-color: rgba(94, 234, 212, .55); box-shadow: 0 0 0 3px rgba(94, 234, 212, .12); }
 .sim-field input::placeholder { color: var(--dim); }
 
+.pattern-hint { margin: 14px 0 18px; border: 1px solid rgba(94, 234, 212, .22); border-radius: 12px; background: rgba(94, 234, 212, .045); }
+.pattern-hint > summary { display: flex; align-items: center; gap: 8px; padding: 10px 14px; list-style: none; color: var(--accent); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.pattern-hint > summary::-webkit-details-marker { display: none; }
+.pattern-hint > summary::after { content: "＋"; margin-left: auto; color: var(--dim); font-weight: 800; }
+.pattern-hint[open] > summary::after { content: "−"; }
+.pattern-hint > summary small { color: var(--dim); font-size: 10.5px; font-weight: 500; }
+.pattern-hint-body { padding: 0 14px 12px; }
+.pattern-hint-body p { margin: 0 0 8px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+.pattern-hint-body p:last-child { margin-bottom: 0; }
+.cari-pola-line { margin-top: 8px !important; }
+.history-summary { margin-top: 18px; }
+.history-list { margin-top: 16px; }
+.history-item summary { align-items: flex-start; gap: 12px; }
+.history-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: var(--text); font-size: 13px; font-weight: 700; }
+.history-main small { color: var(--dim); font-family: var(--mono); font-size: 10px; font-weight: 500; white-space: normal; }
+.history-result { margin-left: auto; flex: 0 0 auto; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.history-result.ok { border-color: rgba(52, 211, 153, .35); background: rgba(52, 211, 153, .08); color: var(--green); }
+.history-result.bad { border-color: rgba(251, 113, 133, .35); background: rgba(251, 113, 133, .08); color: var(--red); }
+.history-question { color: var(--text); font-size: 13.5px; font-weight: 600; white-space: pre-line; }
+.history-figure { justify-content: flex-start; margin: 8px 0 14px; }
+.history-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+.history-timing { color: var(--dim); font-family: var(--mono); font-size: 10px; }
+.history-more { text-align: center; margin-top: 14px; }
+.history-count-note { color: var(--dim); font-size: 11.5px; text-align: center; margin: 12px 0 0; }
+.history-filters { margin-top: 16px; }
+
 @media (max-width: 1080px) {
   .week-list { grid-template-columns: 1fr; }
   .sim-layout { grid-template-columns: 1fr; }
@@ -1229,7 +1256,7 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 1200px) {
   .brand { display: none; }
   .topbar-inner { padding: 9px 14px; gap: 0; }
-  .tabs { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .tabs { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
   .tab-btn {
     flex-direction: column;
     justify-content: center;
@@ -1354,6 +1381,7 @@ body.modal-open { overflow: hidden; }
   
   
   
+  
   </style>
 </head>
 <body>
@@ -1366,6 +1394,7 @@ body.modal-open { overflow: hidden; }
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+
 
 
 
@@ -3230,6 +3259,80 @@ const BANK = [
    CPNS HOTS Lab 2026 — roadmap, pola, sumber, prompt, contoh JSON
    ============================================================ */
 
+const CARI_POLA_TIU = {
+  'tiu-1': 'Baca berpasangan: 4 ke 12, lalu 12 ke 8. Perhatikan operasi apa yang berulang dan apakah angka pengurangnya bertambah.',
+  'tiu-2': 'Pisahkan posisi ganjil dan genap. Deret ganjil: 7, 14, 28, 56. Deret genap: 2, 4, 6. Cari dua suku terakhir dengan dua aturan itu.',
+  'tiu-3': 'Hitung selisih antarsuku: 1, 4, 9, 16. Kenali bilangan kuadrat, lalu lanjutkan satu langkah.',
+  'tiu-4': 'Kerjakan kali dan bagi dulu. Coba ubah 0,15 atau 3/4 ke pecahan supaya pembagiannya lebih mudah.',
+  'tiu-5': 'Diskon bertingkat tidak dijumlahkan. Kalikan harga dengan 0,75 lalu 0,9.',
+  'tiu-6': 'Pisahkan siswa perempuan dan laki-laki. Cari yang ikut paskibra, lalu kurangkan dari 40; yang ditanya adalah yang tidak ikut.',
+  'tiu-7': 'Jumlah tiga bilangan = 24×3. Median 26 adalah bilangan tengah. Dua bilangan sisanya berselisih 12; cari yang terkecil.',
+  'tiu-8': 'Hitung x dan y dengan bentuk yang mudah: 3/8 dari 96 dan 0,4 dari 90. Lalu bandingkan.',
+  'tiu-9': 'Misalkan harga awal 1. Toko A: 0,7×0,9. Toko B: 0,6. Bandingkan dua hasil itu.',
+  'tiu-10': 'Semua peserta pelatihan digital punya akses. Sebagian peserta rapat adalah peserta pelatihan. Cari irisan yang pasti, bukan semua peserta rapat.',
+  'tiu-11': 'Rantai sebab: macet → terlambat → notulen tidak lengkap. Karena rapat tidak terlambat, cek apa yang pasti tidak terjadi. Jangan paksakan akibat kedua.',
+  'tiu-12': 'Tulis selisih antarbulan: +30, −15, +30, −15, +30. Ulangi pola setelah Juni.',
+  'tiu-13': 'Lihat jumlah kebun dan hasil panennya. Pilih kesimpulan yang wajar berdasarkan sampel, bukan yang menjamin untuk semua.',
+  'tiu-14': 'Susun rantai C < F < B < D, lalu A tepat setelah D. Selipkan E setelah B tetapi sebelum D. Lihat urutan keempat.',
+  'tiu-15': 'C di posisi 3. A di kiri C dan bersebelahan dengan B; coba A di kursi 1 dan 2. Gunakan syarat D/E untuk memastikan posisi keempat.',
+  'tiu-16': 'Pilih satu sisi segi enam yang ditebalkan. Perhatikan ke mana sisi itu berpindah di setiap gambar.',
+  'tiu-17': 'Pisahkan dua hal: putaran segitiga dan isinya. Cari aturan yang cocok untuk semua gambar.',
+  'tiu-18': 'Bandingkan gambar kiri dan kanan: bagian luar dan dalam bertukar? Tulis hubungannya dalam satu kalimat.',
+  'tiu-19': 'Setiap baris memuat tiga bangun. Cek urutan bentuk dan gayanya (garis atau terisi); lihat yang hilang di baris ketiga.',
+  'tiu-20': 'Hitung jumlah sisi tiap gambar. Lihat kenaikan dari kiri ke kanan dan dari atas ke bawah.',
+  'tiu-21': 'Amati panah: putarannya bertambah berapa derajat? Lalu cek isinya: kosong dan terisi bergantian.',
+  'tiu-22': 'Amati bentuk siku: arah putarnya dan isi/arsirannya. Apakah keduanya punya pola sendiri?',
+  'tiu-23': 'Periksa bentuk luar dan dalam secara terpisah. Bandingkan gambar ke-1, ke-2, ke-3, lalu cek apakah siklusnya berulang.',
+  'tiu-24': 'Gambar ganjil dan genap berbeda jenis. Pisahkan keduanya lalu cari aturan masing-masing (jumlah titik atau sisi).',
+  'tiu-25': 'Hitung sisi tiap bangun. Lalu lihat isi/arsiran: apakah berganti-ganti?',
+  'tiu-26': 'Dari pasangan pertama: bagaimana jumlah sisinya berubah dan bagaimana isinya? Terapkan dua perubahan itu ke pasangan kedua.',
+  'tiu-27': 'Lihat putaran panah dari kiri ke kanan. Apakah isi/arsirannya tetap? Pakai urutan yang sama untuk pasangan kedua.',
+  'tiu-28': 'Bentuk mana yang tetap, luar atau dalam? Lihat pergeseran bentuk dalam menurut urutan lingkaran → segitiga → persegi.',
+  'tiu-29': 'Hubungan pasangan pertama adalah cermin kiri–kanan. Coba cerminkan gambar ketiga; jangan tertukar dengan rotasi.',
+  'tiu-30': 'Tiap baris berputar 90° dari kiri ke kanan. Perhatikan gaya garis/isi tiap baris, lalu lanjutkan sampai sel kosong.',
+  'tiu-31': 'Bentuk luar tetap dalam satu baris; bentuk dalam berubah menurut kolom. Gabungkan keduanya di sel kosong.',
+  'tiu-32': 'Hitung jumlah sisi gambar per baris. Lalu lihat gaya isi: garis atau terisi?',
+  'tiu-33': 'Cek hubungan 5→7: ×2−3. Uji juga ke 7→11; kalau cocok, pakai ke 35.',
+  'tiu-34': 'Lihat berpasangan: 96→48, lalu 48→56. Operasi apa yang bergantian?',
+  'tiu-35': '7→14, lalu 14→11. Ada dua operasi bergantian; ulangi iramanya setelah 19.',
+  'tiu-36': '8→24 (×3), lalu 24→12 (÷2), lalu ×3. Lanjutkan setelah 54.',
+  'tiu-37': '2→8 (+6), lalu 8→16 (×2), lalu +6. Lanjutkan irama itu.',
+  'tiu-38': 'Lihat selisih 5, 15, 45 — berlipat tiga. Bentuk setara: ×3 lalu +1.',
+  'tiu-39': 'Pisahkan pembilang dan penyebut. Pembilang 1,3,5,7; penyebut 2,4,6,8. Tambah 2 untuk keduanya.',
+  'tiu-40': 'Hitung selisih 1,3,5,7,9. Semuanya bilangan ganjil; lanjut ke selisih berikutnya.',
+  'tiu-41': 'Kerjakan × dan ÷ dulu, lalu jumlahkan. Ubah 1,8÷0,6 dengan menggeser koma.',
+  'tiu-42': 'Ubah 37,5% menjadi pecahan (3/8). Hitung × dan ÷ lebih dulu, lalu tambah/kurang.',
+  'tiu-43': 'Jumlah lima bilangan = rata-rata × banyak data. Kurangi dua bilangan yang diketahui, lalu bagi 3.',
+  'tiu-44': 'Hitung kecepatan tiap pompa (liter per menit). Jumlahkan kecepatannya, lalu bagi volume 600 liter.',
+  'tiu-45': 'Kerjakan berurutan: kalikan 0,8 (diskon) lalu 1,1 (pajak). Jangan menjumlahkan persennya.',
+  'tiu-46': 'Ubah 0,6 jadi pecahan. Bagi pecahan = kali kebalikannya; coret angka yang sama.',
+  'tiu-47': 'Kata “harus telah” menandai syarat wajib. Apa yang terjadi kalau syarat itu belum terpenuhi?',
+  'tiu-48': 'Front office melayani warga; tidak ada yang melayani tanpa pelatihan. Rangkai dua premis itu searah.',
+  'tiu-49': 'C di kursi 3, B di kursi 4. D di ujung; E tidak bersebelahan dengan C. Coba D di kursi 1 dan 5, lalu cari posisi yang sama.',
+  'tiu-50': 'Ubah kedua persen ke bentuk sederhana: 20% dari 3/4 dan 0,75% dari 20. Hitung, lalu bandingkan.'
+};
+BANK.forEach(function (q) {
+  if (CARI_POLA_TIU[q.id]) q.cariPola = CARI_POLA_TIU[q.id];
+});
+
+const CARI_BACA_TOPIK = {
+  'Pancasila': 'Temukan dua tindakan utama dalam kasus, lalu cocokkan dengan kata kunci sila. Jangan berhenti di hafalan lambang.',
+  'UUD 1945': 'Perhatikan objek yang diuji dan lembaga yang berwenang. Ingat: UU lawan UUD → MK; peraturan daerah lawan UU → MA.',
+  'NKRI & Bhinneka Tunggal Ika': 'Cari sikap yang mengajak dialog dan menghormati perbedaan. Opsi melarang, membubarkan, atau membiarkan biasanya bukan jawaban terbaik.',
+  'Nasionalisme & Bela Negara': 'Pilih tindakan damai, bermanfaat, dan tidak menyebarkan kebencian. Bela negara bisa lewat profesi sehari-hari.',
+  'Integritas': 'Cari opsi yang jujur, transparan, dan berani melapor meski tidak ada yang mengawasi.',
+  'Bahasa Indonesia': 'Baca kalimat awal dan akhir paragraf. Cari gagasan utama, lalu buang opsi yang bertele-tele atau tidak baku.',
+  'Pelayanan Publik': 'Cari respons yang ramah, mau mendengar, memberi solusi, dan tetap mengikuti prosedur.',
+  'Jejaring Kerja': 'Pilih opsi yang proaktif menghubungi pihak terkait, menjelaskan kebutuhan, dan menawarkan bantuan.',
+  'Sosial Budaya': 'Pilih opsi yang menghormati keberagaman dan berempati. Hindari memaksa, menghakimi, atau stereotip.',
+  'Adaptasi TIK': 'Cari opsi yang mau belajar teknologi baru, memeriksa data, dan menjaga privasi. Hindari menolak atau asal pakai.',
+  'Profesionalisme': 'Pilih opsi yang bertanggung jawab, komunikatif, mengakui kesalahan, dan fokus pada kualitas kerja.',
+  'Antiradikalisme': 'Pilih opsi yang tegas menolak ajakan buruk, tidak ikut menyebarkan, lalu mengingatkan atau melapor.'
+};
+BANK.forEach(function (q) {
+  if (q.subtes !== 'TIU' && !q.cariPola && CARI_BACA_TOPIK[q.topic]) q.cariPola = CARI_BACA_TOPIK[q.topic];
+});
+
 const ROADMAP = [
   {
     week: 1, title: 'Fondasi & Diagnostik', focus: 'TWK pilar negara • TIU numerik dasar',
@@ -3859,7 +3962,8 @@ const EXAMPLE_IMPORT_JSON = {
       explain: 'Polanya ×2 lalu +2: 1×2+2=4, 4×2+2=10, 10×2+2=22, 22×2+2=46. Maka 46×2+2=94.',
       biasa: 'Hitung selisih antarsuku, lalu cari pola.',
       licik: 'Kalau angka hampir dua kali lipat, cek ×2+2. Langsung 46×2+2=94.',
-      pola: 'Deret dengan operasi ×2 lalu tambah konstanta.'
+      pola: 'Deret dengan operasi ×2 lalu tambah konstanta.',
+      cariPola: 'Cek operasi 1→4 dan 4→10; kalau hampir dua kali, coba ×2 lalu tambahkan angka tetap.'
     }
   ]
 };
@@ -3871,6 +3975,7 @@ TUGAS
 2. Buat 5 soal latihan HOTS orisinal yang belum ada di bank lokal, dengan 5 opsi (A–E), pembahasan, cara biasa, trik jalan pintas, dan label pola.
 3. Jangan mengklaim soal sebagai soal resmi BKN dan jangan menyalin bank soal bimbel. Fokus pada aspek resmi dan soal latihan orisinal. Hindari soal hafalan mentah, soal ambigu, atau lebih dari satu jawaban benar.
 4. Utamakan variasi: sertakan minimal satu soal figural (serial/analogi/matriks) dan satu soal operasi hitung campuran + − × ÷ bila memungkinkan.
+5. Untuk TIU, sertakan "cariPola" berisi petunjuk singkat cara mencari pola tanpa langsung menyebut jawaban. Untuk TWK/TKP boleh diisi cara membaca soal.
 
 FORMAT ASLI (untuk TWK/TIU):
 - Untuk TWK: jawaban benar = indeks opsi (0–4) pada "answer".
@@ -3902,7 +4007,8 @@ Balas HANYA dengan satu objek JSON valid (tanpa teks pembuka/penutup, tanpa mark
       "explain": "pembahasan lengkap",
       "biasa": "langkah cara biasa",
       "licik": "trik jalan pintas, sebutkan target waktu <20 detik bila relevan",
-      "pola": "nama pola yang sering muncul"
+      "pola": "nama pola yang sering muncul",
+      "cariPola": "petunjuk cara mencari pola / cara membaca soal"
     }
   ]
 }
@@ -3919,11 +4025,12 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
   const STORAGE_KEY = 'cpns-hots-lab-v1';
 
   const TABS = [
-    { id: 'dashboard', label: 'Dashboard & Roadmap 6 Minggu', short: 'Dashboard', icon: 'grid' },
-    { id: 'drill', label: 'Mode Drill Celah Cepat', short: 'Drill', icon: 'target' },
-    { id: 'simulasi', label: 'Simulasi CAT BKN', short: 'Simulasi', icon: 'timer' },
-    { id: 'pola', label: 'Bank Pola & Trik Licik', short: 'Pola & Trik', icon: 'book' },
-    { id: 'sop', label: 'SOP TIU', short: 'SOP TIU', icon: 'spark' }
+    { id: 'dashboard', label: 'Dashboard', short: 'Dashboard', icon: 'grid' },
+    { id: 'drill', label: 'Mode Drill', short: 'Drill', icon: 'target' },
+    { id: 'simulasi', label: 'Simulasi CAT', short: 'Simulasi', icon: 'timer' },
+    { id: 'pola', label: 'Pola & Trik', short: 'Pola & Trik', icon: 'book' },
+    { id: 'sop', label: 'SOP TIU', short: 'SOP TIU', icon: 'spark' },
+    { id: 'riwayat', label: 'Riwayat', short: 'Riwayat', icon: 'history' }
   ];
 
   const ICONS = {
@@ -3931,7 +4038,8 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     target: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
     timer: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M6 19h12v3H6a2 2 0 0 1 0-3z"/></svg>',
-    spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7L12 2z"/></svg>'
+    spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7L12 2z"/></svg>',
+    history: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>'
   };
 
   const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -3945,7 +4053,8 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
         sims: []
       },
       customQuestions: [],
-      lastFilter: 'semua'
+      lastFilter: 'semua',
+      history: []
     };
   }
 
@@ -3954,7 +4063,9 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     tab: 'dashboard',
     drill: null,
     sim: null,
-    modal: null
+    modal: null,
+    historyFilter: 'semua',
+    historyLimit: 20
   };
 
   /* ============================================================
@@ -4074,6 +4185,30 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
           } catch (e) { /* abaikan soal tersimpan yang tidak valid */ }
         });
       }
+      if (Array.isArray(p.history)) {
+        base.history = p.history.filter(function (h) { return h && typeof h === 'object' && typeof h.qid === 'string'; }).map(function (h, idx) {
+          const chosen = Number(h.chosen);
+          const best = Number(h.best);
+          return {
+            id: (typeof h.id === 'string' && h.id) ? h.id : 'h-restored-' + idx,
+            ts: Number(h.ts) || 0,
+            qid: h.qid,
+            subtes: (h.subtes === 'TWK' || h.subtes === 'TIU' || h.subtes === 'TKP') ? h.subtes : 'TIU',
+            topic: typeof h.topic === 'string' ? h.topic : '',
+            qText: typeof h.qText === 'string' ? h.qText : '',
+            chosen: Number.isInteger(chosen) ? chosen : 0,
+            best: Number.isInteger(best) ? best : 0,
+            chosenText: typeof h.chosenText === 'string' ? h.chosenText : '',
+            bestText: typeof h.bestText === 'string' ? h.bestText : '',
+            correct: !!h.correct,
+            points: Number(h.points) || 0,
+            maxPoints: Number(h.maxPoints) || 0,
+            elapsed: Math.max(1, Number(h.elapsed) || 0),
+            mode: h.mode === 'simulasi' ? 'simulasi' : 'drill',
+            filter: typeof h.filter === 'string' ? h.filter : 'semua'
+          };
+        });
+      }
       if (DRILL_FILTERS.some(function (f) { return f.id === p.lastFilter; })) base.lastFilter = p.lastFilter;
     } catch (e) {
       /* localStorage tidak tersedia atau rusak */
@@ -4179,6 +4314,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     const biasa = String(raw.biasa || '').trim();
     const licik = String(raw.licik || '').trim();
     const pola = String(raw.pola || '').trim();
+    const cariPola = String(raw.cariPola || raw.caraCari || '').trim();
     if (!explain) throw new Error(where + ': "explain" wajib diisi.');
     if (!biasa) throw new Error(where + ': "biasa" wajib diisi.');
     if (!licik) throw new Error(where + ': "licik" wajib diisi.');
@@ -4212,6 +4348,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     usedIds.add(id);
 
     const out = { id: id, subtes: subtes, topic: topic, level: level, tags: tags, q: qtext, options: options, explain: explain, biasa: biasa, licik: licik, pola: pola };
+    if (cariPola) out.cariPola = cariPola.slice(0, 600);
     if (figure) out.figure = figure;
     if (subtes === 'TKP') out.scores = scores;
     else out.answer = answer;
@@ -4283,6 +4420,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     else if (ui.tab === 'drill') view = renderDrill();
     else if (ui.tab === 'simulasi') view = renderSimulation();
     else if (ui.tab === 'pola') view = renderPola();
+    else if (ui.tab === 'riwayat') view = renderHistory();
     else view = renderSop();
     app.innerHTML = renderTopbar() + '<main class="main">' + view + '</main>' + renderFooter();
   }
@@ -4488,6 +4626,8 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     t.maxPoints += rec.maxPoints;
     t.time += rec.elapsed;
     if (rec.correct) t.correct += 1;
+    if (!Array.isArray(state.history)) state.history = [];
+    state.history.unshift(makeHistoryEntry(q, rec, { mode: 'drill', filter: ui.drill ? ui.drill.filter : 'semua' }));
     saveState();
   }
 
@@ -4591,9 +4731,10 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       '<article class="panel quiz-card">' +
         '<h2 class="question-text">' + esc(q.q) + '</h2>' +
         (q.figure ? '<div class="question-figure">' + q.figure + '</div>' : '') +
+        renderPatternHint(q) +
         '<div class="options' + (optionsAreSvg(q) ? ' fig-options' : '') + '">' + optionsHtml + '</div>' +
         renderTrickPanel(q, d.showTrick) +
-        (rec ? renderDrillFeedback(q, rec) : '<p class="hint">Timer berjalan. Klik jawaban untuk mengunci; buka trik licik kapan saja.</p>') +
+        (rec ? renderDrillFeedback(q, rec) + cariPolaLine(q) : '<p class="hint">Timer berjalan. Klik jawaban untuk mengunci; buka trik licik kapan saja.</p>') +
         '<div class="quiz-footer">' +
           (rec
             ? '<button type="button" class="btn btn-primary" data-action="next-question">' + (isLast ? 'Lihat Ringkasan' : 'Soal Berikutnya') + ' →</button>'
@@ -4619,7 +4760,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
             ? '<strong>Skormu:</strong> ' + x.a.score + '/5 · <strong>Terbaik:</strong> ' + optionDisplay(x.q, x.a.best) + ' (5 poin)'
             : '<strong>Jawabanmu:</strong> ' + optionDisplay(x.q, x.a.chosen) + ' · <strong>Benar:</strong> ' + optionDisplay(x.q, x.q.answer);
           return '<details class="review-item"><summary><span class="review-num">' + x.no + '</span><span>Soal ' + x.no + ' · ' + esc(x.q.topic) + '</span><span class="review-tag">' + (x.a.elapsed < 30 ? '⚡' : '') + ' ' + x.a.elapsed + ' dtk</span></summary>' +
-            '<div class="review-body"><p>' + answerLine + '</p><p>' + esc(x.q.explain) + '</p><p class="pattern-line"><span>⚡ Trik:</span> ' + esc(x.q.licik) + '</p></div></details>';
+            '<div class="review-body"><p>' + answerLine + '</p><p>' + esc(x.q.explain) + '</p>' + cariPolaLine(x.q) + '<p class="pattern-line"><span>⚡ Trik:</span> ' + esc(x.q.licik) + '</p></div></details>';
         }).join('') + '</div>'
       : '<div class="perfect">Semua tepat! Coba naikkan level: ulangi dengan target waktu lebih cepat.</div>';
 
@@ -4650,6 +4791,190 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       '</section>' +
       '<div class="chip-scroll" role="group" aria-label="Filter drill">' + chips + '</div>' +
       body;
+  }
+
+  function newHistoryId() {
+    return 'h' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function makeHistoryEntry(q, rec, meta) {
+    const m = meta || {};
+    const chosen = Number(rec.chosen);
+    const best = (rec.best !== undefined && rec.best !== null) ? Number(rec.best) : (q.answer !== undefined ? Number(q.answer) : 0);
+    const chosenText = Array.isArray(q.options) && q.options[chosen] !== undefined ? String(q.options[chosen]) : '';
+    const bestText = Array.isArray(q.options) && q.options[best] !== undefined ? String(q.options[best]) : '';
+    return {
+      id: newHistoryId(),
+      ts: Date.now(),
+      qid: q.id,
+      subtes: q.subtes,
+      topic: q.topic || '',
+      qText: q.q || '',
+      chosen: chosen,
+      best: best,
+      chosenText: chosenText,
+      bestText: bestText,
+      correct: !!rec.correct,
+      points: Number(rec.points) || 0,
+      maxPoints: Number(rec.maxPoints) || 0,
+      elapsed: Math.max(1, Math.round(Number(rec.elapsed) || 0)),
+      mode: m.mode === 'simulasi' ? 'simulasi' : 'drill',
+      filter: m.mode === 'simulasi' ? '' : String(m.filter || 'semua')
+    };
+  }
+
+  function historyFromSimulation(sim) {
+    const entries = [];
+    sim.questions.forEach(function (q, i) {
+      const a = sim.answers[i];
+      if (a === null || a === undefined) return;
+      const timerValue = (sim.firstAnswerTime[i] !== null && sim.firstAnswerTime[i] !== undefined) ? sim.firstAnswerTime[i] : sim.timeSpent[i];
+      const elapsed = Math.max(1, Math.round(Number(timerValue) || 0));
+      let rec;
+      if (q.scores) {
+        const max = Math.max.apply(null, q.scores);
+        const best = q.scores.indexOf(max);
+        const score = q.scores[a];
+        rec = { chosen: a, best: best, correct: score === max, points: score, maxPoints: max, elapsed: elapsed };
+      } else {
+        const ok = a === q.answer;
+        rec = { chosen: a, correct: ok, points: ok ? 5 : 0, maxPoints: 5, elapsed: elapsed };
+      }
+      entries.push(makeHistoryEntry(q, rec, { mode: 'simulasi' }));
+    });
+    return entries;
+  }
+
+  function patternSearchHint(q) {
+    if (!q) return '';
+    if (q.cariPola) return q.cariPola;
+    if (q.subtes === 'TIU' && q.pola) return 'Mulai dari petunjuk pola: ' + q.pola;
+    if (q.biasa) return q.biasa;
+    return 'Cari hubungan yang sama untuk semua angka atau gambar, lalu buang pilihan yang melanggar.';
+  }
+
+  function patternHintLabel(q) {
+    return q && q.subtes === 'TIU' ? 'Cara cari pola' : 'Cara baca soal';
+  }
+
+  function cariPolaLine(q) {
+    const hint = patternSearchHint(q);
+    return hint ? '<p class="pattern-line cari-pola-line"><span>🔎 ' + patternHintLabel(q) + ':</span> ' + esc(hint) + '</p>' : '';
+  }
+
+  function renderPatternHint(q) {
+    const hint = patternSearchHint(q);
+    if (!hint) return '';
+    return '<details class="pattern-hint"><summary><span>🔎 ' + patternHintLabel(q) + '</span><small>buka kalau bingung</small></summary>' +
+      '<div class="pattern-hint-body"><p>' + esc(hint) + '</p>' +
+        (q.pola ? '<p class="pattern-line"><span>🧩 Pola soal:</span> ' + esc(q.pola) + '</p>' : '') +
+      '</div></details>';
+  }
+
+  function historyOptionHtml(raw) {
+    const text = String(raw == null ? '' : raw);
+    if (isSvgMarkup(text)) return '<span class="inline-fig">' + text + '</span>';
+    return esc(text);
+  }
+
+  function renderHistory() {
+    const all = Array.isArray(state.history) ? state.history : [];
+    const filters = [
+      { id: 'semua', label: 'Semua' },
+      { id: 'salah', label: 'Belum tepat' },
+      { id: 'TIU', label: 'TIU' },
+      { id: 'TWK', label: 'TWK' },
+      { id: 'TKP', label: 'TKP' },
+      { id: 'drill', label: 'Dari Drill' },
+      { id: 'simulasi', label: 'Dari Simulasi' }
+    ];
+    const wanted = ui.historyFilter || 'semua';
+    const activeId = filters.some(function (f) { return f.id === wanted; }) ? wanted : 'semua';
+    function matches(h, filter) {
+      if (filter === 'semua') return true;
+      if (filter === 'salah') return !h.correct;
+      if (filter === 'drill') return h.mode !== 'simulasi';
+      if (filter === 'simulasi') return h.mode === 'simulasi';
+      return h.subtes === filter;
+    }
+    const filtered = all.filter(function (h) { return matches(h, activeId); });
+    const correct = all.filter(function (h) { return h.correct; }).length;
+    const totalTime = all.reduce(function (sum, h) { return sum + (Number(h.elapsed) || 0); }, 0);
+    const limit = Math.max(20, Number(ui.historyLimit) || 20);
+    const shown = filtered.slice(0, limit);
+
+    const chips = filters.map(function (f) {
+      const count = f.id === activeId ? filtered.length : all.filter(function (h) { return matches(h, f.id); }).length;
+      return '<button type="button" class="chip' + (f.id === activeId ? ' active' : '') + '" data-action="history-filter" data-history-filter="' + f.id + '">' + esc(f.label) + '<span class="chip-count">' + count + '</span></button>';
+    }).join('');
+
+    function renderHistoryItem(h) {
+      const q = getBank().find(function (item) { return item.id === h.qid; });
+      const subtes = q ? q.subtes : h.subtes;
+      const topic = q ? q.topic : (h.topic || 'Soal');
+      const chosen = Number(h.chosen);
+      const isTkp = subtes === 'TKP';
+      const chosenHtml = h.chosenText ? historyOptionHtml(h.chosenText) : ('opsi ' + (LETTERS[chosen] || '?'));
+      const bestHtml = h.bestText ? historyOptionHtml(h.bestText) : ('opsi ' + (LETTERS[Number(h.best)] || '?'));
+      const correct = !!h.correct;
+      const status = correct ? (isTkp ? 'Skor maksimal' : 'Benar') : (isTkp ? 'Skor ' + (Number(h.points) || 0) + '/' + (Number(h.maxPoints) || 5) : 'Salah');
+      const modeLabel = h.mode === 'simulasi' ? 'Simulasi CAT' : (findFilter(h.filter) ? findFilter(h.filter).label : 'Drill');
+      const questionText = q ? q.q : (h.qText || 'Teks soal tersimpan tidak tersedia.');
+      let answerLine;
+      if (isTkp) {
+        answerLine = '<strong>Skormu:</strong> ' + (Number(h.points) || 0) + '/' + (Number(h.maxPoints) || 5) + ' · <strong>Opsi terbaik (5 poin):</strong> ' + bestHtml;
+      } else {
+        answerLine = '<strong>Jawabanmu:</strong> ' + chosenHtml + ' · <strong>Jawaban benar:</strong> ' + bestHtml;
+      }
+      const detail = q
+        ? '<p>' + esc(q.explain) + '</p>' +
+          cariPolaLine(q) +
+          (q.pola ? '<p class="pattern-line"><span>🧩 Pola:</span> ' + esc(q.pola) + '</p>' : '') +
+          '<p class="pattern-line"><span>⚡ Trik:</span> ' + esc(q.licik) + '</p>'
+        : '<p class="hint">Detail soal sudah tidak ada di bank (mungkin bank tambahan sudah dihapus). Ringkasan jawabanmu tetap tersimpan.</p>';
+      return '<details class="review-item history-item ' + (correct ? 'ok' : 'bad') + '">' +
+        '<summary>' +
+          '<span class="review-num">' + (correct ? '✓' : '✕') + '</span>' +
+          '<span class="history-main"><strong>' + esc(topic) + '</strong><small>' + esc(subtes) + ' · ' + esc(modeLabel) + ' · ' + esc(fmtDate(h.ts)) + '</small></span>' +
+          '<span class="history-result ' + (correct ? 'ok' : 'bad') + '">' + esc(status) + '</span>' +
+        '</summary>' +
+        '<div class="review-body">' +
+          '<p class="history-question">' + esc(questionText) + '</p>' +
+          (q && q.figure ? '<div class="question-figure history-figure">' + q.figure + '</div>' : '') +
+          '<p>' + answerLine + '</p>' +
+          detail +
+          '<p class="history-timing">⏱ ' + esc(fmtDuration(Number(h.elapsed) || 0)) + ' · tersimpan ' + esc(fmtDate(h.ts)) + '</p>' +
+          '<div class="history-actions"><button type="button" class="btn btn-danger-ghost btn-xs" data-action="delete-history" data-id="' + esc(h.id) + '">Hapus riwayat ini</button></div>' +
+        '</div>' +
+      '</details>';
+    }
+
+    const head = '<section class="page-head"><div><span class="kicker">RIWAYAT LATIHAN</span><h1 class="page-title">Semua jawabanmu, tersimpan.</h1><p class="page-desc">Riwayat ini tersimpan di browser dan tetap ada setelah refresh — hanya hilang kalau kamu menekan tombol hapus. Untuk TKP, “benar” berarti skor maksimal 5.</p></div>' +
+      '<div class="page-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="tab" data-tab="drill">Latihan lagi</button>' +
+      (all.length ? '<button type="button" class="btn btn-danger-ghost btn-sm" data-action="clear-history">Hapus semua riwayat</button>' : '') +
+      '</div></section>';
+
+    if (!all.length) {
+      return head + '<div class="panel empty-panel"><p>Belum ada riwayat latihan. Jawab satu soal di <strong>Mode Drill</strong> atau selesaikan simulasi, lalu kembali ke sini.</p><button type="button" class="btn btn-primary" data-action="tab" data-tab="drill">Mulai Drill</button></div>';
+    }
+
+    const stats = '<div class="summary-grid history-summary">' +
+      '<div class="mini-stat"><span>Total jawaban</span><strong>' + all.length + '</strong></div>' +
+      '<div class="mini-stat"><span>Benar</span><strong>' + correct + '</strong></div>' +
+      '<div class="mini-stat"><span>Belum tepat</span><strong>' + (all.length - correct) + '</strong></div>' +
+      '<div class="mini-stat"><span>Rata-rata waktu</span><strong>' + fmtDuration(all.length ? totalTime / all.length : 0) + '</strong></div>' +
+    '</div>';
+
+    let body;
+    if (!filtered.length) {
+      body = '<div class="panel empty-panel"><p>Belum ada riwayat untuk filter ini. Pilih filter lain.</p></div>';
+    } else {
+      body = '<div class="review-list history-list">' + shown.map(renderHistoryItem).join('') + '</div>' +
+        (filtered.length > shown.length ? '<div class="history-more"><button type="button" class="btn btn-ghost btn-sm" data-action="history-more">Tampilkan ' + Math.min(30, filtered.length - shown.length) + ' lagi (' + (filtered.length - shown.length) + ' tersisa)</button></div>' : '') +
+        '<p class="history-count-note">Menampilkan ' + shown.length + ' dari ' + filtered.length + ' riwayat yang cocok.</p>';
+    }
+
+    return head + stats + '<div class="chip-scroll history-filters" role="group" aria-label="Filter riwayat">' + chips + '</div>' + body;
   }
 
   function drillAnswer(optIndex) {
@@ -4976,6 +5301,9 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     sim.summary = evaluateSim();
     state.stats.sims.unshift(sim.summary);
     state.stats.sims = state.stats.sims.slice(0, 5);
+    if (!Array.isArray(state.history)) state.history = [];
+    const simHistory = historyFromSimulation(sim);
+    if (simHistory.length) state.history = simHistory.concat(state.history);
     saveState();
     renderApp();
     window.scrollTo(0, 0);
@@ -5049,7 +5377,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       const fastBadge = answeredQ ? (t < 20 ? '⚡ Kilat &lt;20 dtk' : t < 30 ? '⚡ Cepat &lt;30 dtk' : '') : '';
       return '<details class="review-item ' + statusClass + '">' +
         '<summary><span class="review-num">' + (i + 1) + '</span><span>Soal ' + (i + 1) + ' · ' + q.subtes + ' · ' + esc(q.topic) + '</span><span class="review-tag">' + (answeredQ ? Math.round(t) + ' dtk' : 'kosong') + (fastBadge ? ' · ' + fastBadge : '') + '</span></summary>' +
-        '<div class="review-body"><p>' + line + '</p><p>' + esc(q.explain) + '</p><p class="pattern-line"><span>⚡ Trik:</span> ' + esc(q.licik) + '</p></div>' +
+        '<div class="review-body"><p>' + line + '</p><p>' + esc(q.explain) + '</p>' + cariPolaLine(q) + '<p class="pattern-line"><span>⚡ Trik:</span> ' + esc(q.licik) + '</p></div>' +
       '</details>';
     }).join('');
 
@@ -5224,6 +5552,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
             '<li>Tag TIU: ' + SUBJECT_TAGS.TIU.join(', ') + '.</li>' +
             '<li>Tag TKP: ' + SUBJECT_TAGS.TKP.join(', ') + '.</li>' +
             '<li>Opsional: <code>figure</code> berisi markup SVG/HTML gambar soal; opsi figural dapat berupa 5 string SVG.</li>' +
+            '<li>Opsional: <code>cariPola</code> berisi petunjuk cara mencari pola / membaca soal. Petunjuk ini juga tampil di drill, review, dan riwayat.</li>' +
           '</ul>' +
         '</details>' +
       '</div>' +
@@ -5494,6 +5823,32 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       saveState();
       renderApp();
       showToast('Roadmap sudah direset.');
+    } else if (action === 'history-filter') {
+      const f = actionEl.getAttribute('data-history-filter');
+      if (f) {
+        ui.historyFilter = f;
+        ui.historyLimit = 20;
+        renderApp();
+        window.scrollTo(0, 0);
+      }
+    } else if (action === 'history-more') {
+      ui.historyLimit = (Number(ui.historyLimit) || 20) + 30;
+      renderApp();
+    } else if (action === 'delete-history') {
+      const id = actionEl.getAttribute('data-id');
+      if (!id) return;
+      if (!window.confirm('Hapus riwayat ini? Tindakan ini tidak bisa dibatalkan.')) return;
+      state.history = (state.history || []).filter(function (h) { return h.id !== id; });
+      saveState();
+      renderApp();
+      showToast('Riwayat dihapus.');
+    } else if (action === 'clear-history') {
+      if (!state.history || !state.history.length) { showToast('Belum ada riwayat untuk dihapus.'); return; }
+      if (!window.confirm('Hapus semua ' + state.history.length + ' riwayat latihan? Tindakan ini tidak bisa dibatalkan.')) return;
+      state.history = [];
+      saveState();
+      renderApp();
+      showToast('Semua riwayat latihan dihapus.');
     } else if (action === 'scroll-bank-sources') {
       const target = document.getElementById('sumber');
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5601,6 +5956,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
 
   
 
+  
   
   
   </script>
