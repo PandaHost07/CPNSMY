@@ -11,6 +11,7 @@
 
 
 
+
 :root {
   --bg: #070b14;
   --bg-2: #0c1322;
@@ -1158,6 +1159,13 @@ body.modal-open { overflow: hidden; }
 
 
 /* ============================ SOP TIU ============================ */
+.sop-guide { padding: 14px 16px; margin-top: 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.sop-guide > strong { color: var(--text); }
+.sop-guide ul { margin: 8px 0 0; padding-left: 20px; }
+.sop-guide li { margin: 3px 0; }
+.sop-intinya { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: rgba(94, 234, 212, .07); color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.sop-intinya strong { color: var(--accent); }
+.sop-kit-section { margin-top: 30px; }
 .sop-kit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 4px; }
 .sop-kit-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025); }
 .sop-kit-card span { display: block; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
@@ -1345,6 +1353,7 @@ body.modal-open { overflow: hidden; }
   
   
   
+  
   </style>
 </head>
 <body>
@@ -1357,6 +1366,7 @@ body.modal-open { overflow: hidden; }
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+
 
 
 
@@ -3709,93 +3719,103 @@ const SOURCES = [
 const SOP_TIU = [
   {
     id: 'deret', group: 'Numerik', title: 'Deret Angka', filter: 'tiu-deret', official: 'Numerik — deret angka',
-    radar: 'Ciri 3 detik: angka naik-turun, jarak antarsuku melebar, atau ada suku yang dilompati. Lihat selisih/rasio dua suku dulu, jangan lihat angka besarnya. Kalau berbentuk kotak angka, lihat angka tengah sebagai hasil operasi angka sekeliling.',
-    flow: '[Input: deret]\n→ [Hitung selisih / rasio 2 suku pertama]\n   ├ selisih tetap → +/− tetap\n   ├ selisih berubah → selisih tingkat 2 (kuadrat/berlipat)\n   ├ naik-turun → pecah ganjil–genap\n   └ angka mirip kelipatan → tulis operasi mini (×2−3, ÷2+8)\n→ [Uji operasi pada 2 suku berikutnya]\n→ [Hitung suku yang ditanya]\n→ [Cocokkan opsi, buang yang digit terakhirnya salah]',
-    protocol: 'Tidak perlu hitung nilai penuh. Cukup cari operasinya. Selisih 2,4,8,16 → lanjut +32 atau ×2−3. Untuk angka besar, bulatkan ke puluhan/100 lalu koreksi. Cek angka satuan opsi untuk eliminasi. Deret pecahan: pisahkan pembilang dan penyebut. Pola kotak: coba jumlah/selisih/kali angka sekeliling menuju angka tengah.',
+    intinya: 'Lihat selisihnya dulu. Cari satu rumus yang cocok untuk semua angka.',
+    radar: 'Lihat dulu: angkanya naik, turun, atau naik-turun? Hitung jarak dua angka pertama. Jangan takut dengan angka yang besar.',
+    flow: 'Soal deret\n→ hitung selisih dua angka pertama\n   • sama terus → tambah/kurang tetap\n   • makin besar → cek selisih tingkat 2 (contoh: 2, 4, 8, 16)\n   • naik-turun → pisahkan urutan ganjil dan genap\n→ tulis rumus pendek, misalnya ×2−3\n→ uji rumus ke 2 angka berikutnya; semua harus cocok\n→ hitung angka yang ditanya, lalu pilih jawaban',
+    protocol: 'Tidak perlu menghitung semua angka. Cari rumusnya saja. Kalau angkanya besar, bulatkan dulu, lalu koreksi. Cek angka terakhir pilihan jawaban untuk membuang yang jelas salah. Untuk deret pecahan, lihat pembilang dan penyebutnya secara terpisah. Untuk kotak angka, coba jumlah, selisih, kali, atau bagi angka di sekeliling angka tengah.',
     exampleId: 'tiu-33',
-    steps: ['Lihat 5 → 7: ×2−3.', 'Uji 7 → 11: ×2−3 juga; pola cocok.', '35 × 2 − 3 = 67.'],
-    trap: 'Paling sering: berhenti setelah dua suku cocok. Pola harus cocok untuk semua suku. Buang opsi yang angka satuannya salah; kalau ragu, cek selisih 2, 4, 8, 16.'
+    steps: ['Dari 5 ke 7: ×2−3.', 'Cek 7 ke 11: ×2−3 juga.', '35 × 2 − 3 = 67.'],
+    trap: 'Paling sering: langsung percaya pada pola yang baru cocok di 2 angka. Pola harus cocok untuk semua angka. Coret pilihan yang angka terakhirnya salah.'
   },
   {
     id: 'berhitung', group: 'Numerik', title: 'Berhitung / Hitung Cepat', filter: 'tiu-hitung', official: 'Numerik — berhitung',
-    radar: 'Ciri 3 detik: ada persen, desimal, pecahan, kurung, atau kata “dari”, “diskon”, “pajak”. Perhatikan ekor angka 5, 25, 75, 8, 9. Tujuanmu bukan menghitung panjang, tapi menyederhanakan.',
-    flow: '[Input: ekspresi campuran]\n→ [Ubah persen/pecahan ke bentuk paling sederhana]\n   ├ ada × dan ÷ → kerjakan ×/÷ dulu\n   ├ ekor 5 → pinjam 2 (35 = 70/2)\n   ├ ekor 25/75 → pinjam 4 (25 = 100/4; 75 = 300/4)\n   ├ ekor 1–3 → pecah tambah (23 = 20+3)\n   └ ekor 8–9 → pecah kurang (39 = 40−1)\n→ [Coret menyilang atas–bawah]\n→ [Bulatkan + cek digit terakhir opsi]\n→ [Pilih jawaban]',
-    protocol: 'Trik inti: coret menyilang (faktor atas dengan bawah), pinjam genap (ekor 5/25/75), pecah puluhan (21–23 tambah; 38–39 kurang), dan cek satuan opsi. Contoh cepat: 37,5% = 3/8; 99 × 6 = 600 − 6; 35 × 14 = 70 × 7. Urutan: kurung → ×/÷ → +/−.',
+    intinya: 'Ubah persen atau pecahan jadi bentuk yang mudah. Lalu coret angka yang sama.',
+    radar: 'Ada persen, desimal, pecahan, atau tanda kurung? Perhatikan juga angka yang berakhiran 5, 25, 75, 8, atau 9 — biasanya bisa disederhanakan.',
+    flow: 'Soal hitung campuran\n→ ubah persen/pecahan ke bentuk paling sederhana\n→ kerjakan kurung → kali/bagi → tambah/kurang\n   • ujung 5 → pakai 35 = 70÷2\n   • ujung 25/75 → pakai 25 = 100÷4\n   • ujung 1–3 → pecah ke puluhan + satuan (23 = 20+3)\n   • ujung 8–9 → bulatkan lalu kurangi (39 = 40−1)\n→ coret angka yang sama di atas–bawah\n→ cek angka terakhir pilihan jawaban',
+    protocol: 'Empat trik: (1) coret menyilang — angka atas dan bawah yang sama bisa dicoret; (2) pinjam genap — 35 = 70÷2, 25 = 100÷4, 75 = 300÷4; (3) pecah puluhan — 23 = 20+3, 39 = 40−1; (4) bulatkan lalu koreksi. Contoh: 99×6 = 600−6. Terakhir, cek angka terakhir pilihan jawaban.',
     exampleId: 'tiu-42',
-    steps: ['Ubah 37,5% = 3/8; 3/8 × 640 = 240.', '2,5 × 12 = 30.', '240 + 30 − 40 = 230.'],
-    trap: 'Paling sering: menjumlahkan persentase (20% + 10%) padahal diskon lalu pajak harus memakai faktor (0,8 × 1,1). Juga salah urutan operasi. Buang opsi yang ekor/angkatanya jelas beda.'
+    steps: ['Ubah 37,5% = 3/8. Lalu 3/8 × 640 = 240.', '2,5 × 12 = 30.', '240 + 30 − 40 = 230.'],
+    trap: 'Jangan menjumlahkan diskon dan pajak. Diskon 20% lalu pajak 10% bukan berarti 30%; kerjakan ×0,8 lalu ×1,1. Ingat urutan: kurung dulu, lalu kali/bagi, terakhir tambah/kurang.'
   },
   {
     id: 'perbandingan', group: 'Numerik', title: 'Perbandingan Kuantitatif', filter: 'tiu-perbandingan', official: 'Numerik — perbandingan kuantitatif',
-    radar: 'Ciri 3 detik: ada dua besaran x dan y, dua kolom, pernyataan “lebih besar”, “persen dari”, rata-rata, atau dua–tiga data yang harus disimpulkan. Tanya dulu: perlu hitung penuh, atau cukup bandingkan?',
-    flow: '[Input: x, y, atau data kuantitatif]\n→ [Samakan bentuk: persen → pecahan/desimal]\n   ├ nilai mudah → hitung langsung\n   ├ nilai besar → coret faktor yang sama\n   ├ bentuk pecahan → bandingkan pembilang/penyebut atau selisihkan\n   └ data 2–3 angka → cek data mana yang cukup untuk menyimpulkan\n→ [Tentukan >, <, =, atau kesimpulan data]\n→ [Uji dengan 1 angka contoh kalau perlu]\n→ [Cocokkan opsi]',
-    protocol: 'Trik: bagi kedua sisi dengan faktor yang sama, ubah persen ke pecahan, lalu cek digit/satuan. Jangan mengkuadratkan atau menghitung penuh kalau cukup disederhanakan. Untuk dua–tiga data, tulis dulu apa yang ditanya, lalu buang data yang tidak relevan.',
+    intinya: 'Samakan bentuknya dulu, lalu bandingkan. Kadang cukup dikira-kira.',
+    radar: 'Ada dua hal yang dibandingkan (x dan y), kata “lebih besar”, “persen dari”, rata-rata, atau dua–tiga data.',
+    flow: 'x dan y dibandingkan\n→ ubah persen ke pecahan/desimal\n→ samakan bentuknya\n   • angkanya mudah → hitung langsung\n   • angkanya besar → coret faktor yang sama\n   • ada 2–3 data → cek data mana yang benar-benar perlu\n→ tentukan >, <, atau =\n→ cocokkan dengan pilihan',
+    protocol: 'Contoh: 20% dari 3/4 = 0,15, dan 0,75% dari 20 juga 0,15 — jadi x = y. Kalau angkanya besar, buang faktor yang sama di kedua sisi. Jangan mengkuadratkan atau menghitung penuh kalau cukup disederhanakan.',
     exampleId: 'tiu-50',
     steps: ['x = 20% × 3/4 = 0,15.', 'y = 0,75% × 20 = 0,15.', 'Keduanya 3/20, jadi x = y.'],
-    trap: 'Paling sering: membandingkan persen dengan pecahan tanpa menyamakan bentuk, atau membaca arah “persen dari” terbalik. Opsi “tidak dapat ditentukan” hanya benar bila data memang kurang, bukan karena kamu malas menghitung.'
+    trap: 'Jangan membandingkan persen dengan pecahan sebelum disamakan bentuknya. Hati-hati membaca arah “persen dari”. Pilih “tidak dapat ditentukan” hanya kalau datanya memang kurang.'
   },
   {
     id: 'cerita', group: 'Numerik', title: 'Soal Cerita', filter: 'tiu-hitung', official: 'Numerik — soal cerita',
-    radar: 'Ciri 3 detik: kalimat panjang, satuan (menit, liter, rupiah, km), kata “sisa”, “bersama”, “selama”, “diskon lalu pajak”. Garis bawahi yang ditanya dan samakan satuannya dulu.',
-    flow: '[Input: cerita]\n→ [Tulis diketahui dalam satuan yang sama]\n→ [Kenali pola: laju, perbandingan, sisa, diskon/pajak, atau rata-rata]\n→ [Buat satu persamaan/operasi]\n→ [Hitung dengan faktor/pecahan]\n→ [Kembalikan ke satuan jawaban]\n→ [Cek opsi]',
-    protocol: 'Laju gabungan = jumlah laju; waktu = volume ÷ laju. Diskon lalu pajak = faktor bertingkat. 1/2 jam = 30 menit. Untuk angka besar, bulatkan dulu lalu koreksi; cek satuan opsi. Jangan menjumlahkan waktu; jumlahkan lajunya.',
+    intinya: 'Tulis yang diketahui, samakan satuan, lalu buat satu rumus.',
+    radar: 'Ceritanya panjang? Cari satuan (menit, liter, rupiah), kata “sisa”, “bersama”, “selama”, “diskon lalu pajak”, dan apa yang ditanya.',
+    flow: 'Soal cerita\n→ tandai yang ditanya\n→ samakan semua satuan\n→ kenali jenisnya: kecepatan, sisa, diskon, rata-rata, atau perbandingan\n→ tulis satu rumus\n→ hitung → cek satuan jawaban',
+    protocol: 'Kalau dua pompa bekerja bersama, jumlahkan kecepatannya, bukan waktunya. Diskon lalu pajak: kalikan faktornya. Ingat 1/2 jam = 30 menit. Untuk angka besar, bulatkan dulu lalu koreksi.',
     exampleId: 'tiu-44',
-    steps: ['Laju A = 600 ÷ 20 = 30 L/menit.', 'Laju B = 600 ÷ 30 = 20 L/menit.', 'Gabungan 50 L/menit; 600 ÷ 50 = 12 menit.'],
-    trap: 'Paling sering: salah satuan, menjumlahkan waktu (1/20 + 1/30), atau lupa total vs sisa. Coret opsi yang satuannya tidak masuk akal dan pilih yang konsisten dengan persamaanmu.'
+    steps: ['Kecepatan A = 600 ÷ 20 = 30 L/menit.', 'Kecepatan B = 600 ÷ 30 = 20 L/menit.', 'Bersama: 50 L/menit. Lalu 600 ÷ 50 = 12 menit.'],
+    trap: 'Jangan menjumlahkan waktu. Contoh: 1/20 + 1/30 itu salah untuk dua pompa; yang benar 600÷20 + 600÷30 = 50 liter/menit. Cek lagi satuannya dan pertanyaan “total atau sisa?”.'
   },
   {
     id: 'silogisme', group: 'Verbal', title: 'Silogisme', filter: 'tiu-silogisme', official: 'Verbal — silogisme',
-    radar: 'Ciri 3 detik: kata “semua”, “sebagian”, “tidak ada”, “jika … maka”, “hanya jika”, “jika dan hanya jika”. Lingkari kuantor dan arah implikasinya.',
-    flow: '[Input: premis]\n→ [Tandai kuantor/implikasi]\n   ├ semua/sebagian/tidak ada → gambar Venn mini\n   ├ p → q → kontraposisi ¬q → ¬p\n   └ “hanya jika” = syarat perlu; “jika dan hanya jika” = dua arah\n→ [Rangkai rantai yang pasti]\n→ [Cek tiap opsi: harus pasti, bukan mungkin]\n→ [Coret opsi yang membalik arah]',
-    protocol: 'Tipe ini tanpa angka besar. Protokol cepat: “sebagian” tidak pernah menjadi “semua”; p → q tidak boleh dibalik; ingkaran “semua A adalah B” = “ada A yang bukan B”. Untuk “hanya jika”, syarat di belakang adalah syarat perlu.',
+    intinya: '“Sebagian” tidak sama dengan “semua”. Jangan membalik arah pernyataan.',
+    radar: 'Lihat kata “semua”, “sebagian”, “tidak ada”, “jika ... maka”, dan “hanya jika”.',
+    flow: '“Semua A adalah B” → A ada di dalam B\n“Sebagian A adalah B” → hanya sebagian, bukan semua\n“Jika p, maka q” → kalau q tidak terjadi, p juga tidak terjadi\n“Hanya jika” → syarat yang harus terpenuhi\n→ lihat pilihan: pilih yang pasti, bukan yang mungkin',
+    protocol: 'Tidak ada angka besar. Ingat 3 hal: (1) “sebagian” tidak boleh jadi “semua”; (2) pernyataan “jika p maka q” tidak boleh dibalik menjadi “jika q maka p”; (3) jika q tidak terjadi, p juga tidak terjadi. Buang pilihan yang terlalu jauh.',
     exampleId: 'tiu-47',
-    steps: ['“Harus telah menyelesaikan penilaian” = syarat perlu.', 'Sari belum memenuhi syarat → Sari tidak dapat ikut.', 'Jangan tambah kesimpulan soal nilai atau masa depannya.'],
-    trap: 'Paling sering: membalik implikasi, mengubah “sebagian” jadi “semua”, atau menyimpulkan akibat saat anteseden tidak terjadi. Buang opsi yang memakai “pasti” berlebihan.'
+    steps: ['“Harus sudah menyelesaikan penilaian” artinya syarat yang wajib dipenuhi.', 'Sari belum memenuhi syarat → Sari tidak dapat ikut.', 'Jangan menambah kesimpulan tentang nilai atau masa depannya.'],
+    trap: 'Paling sering: membalik arah pernyataan atau mengubah “sebagian” jadi “semua”. Buang pilihan yang memakai kata “pasti” berlebihan.'
   },
   {
     id: 'induktif', group: 'Verbal', title: 'Penalaran Induktif', filter: 'tiu-induktif', official: 'Verbal — penalaran induktif',
-    radar: 'Ciri 3 detik: data/tren/sampel, kata “paling berpeluang”, “paling didukung”, “kesimpulan yang paling tepat”. Jawabannya bukan benar mutlak, tapi paling masuk akal.',
-    flow: '[Input: data/tren/sampel]\n→ [Lihat pola naik-turun dan keterbatasan data]\n→ [Buang opsi over-generalisasi: selalu, pasti, semua]\n→ [Pilih simpulan terbatas yang didukung data]\n→ [Cek apakah ada opsi yang melampaui bukti]\n→ [Pilih yang paling hati-hati]',
-    protocol: 'Tipe ini tanpa angka besar. Kalau ada persen/rasio, cukup bandingkan. Pola cepat: naik-turun berulang → lanjutkan iramanya; sampel kecil → pilih simpulan “berpotensi/perlu diuji”, bukan “pasti”.',
+    intinya: 'Pilih kesimpulan yang paling didukung data. Jangan yang paling berlebihan.',
+    radar: 'Ada data, grafik, atau tren. Perhatikan kata “paling mungkin”, “paling didukung”, dan “kesimpulan yang tepat”.',
+    flow: 'Ada data atau tren\n→ lihat polanya naik, turun, atau berulang\n→ buang pilihan yang terlalu yakin: “semua”, “pasti”, “selalu”\n→ pilih pilihan yang paling dekat dengan data\n→ cek apakah ada pilihan yang melampaui bukti',
+    protocol: 'Tidak perlu banyak hitungan. Kalau data naik-turun, lanjutkan iramanya. Kalau datanya sedikit, pilih jawaban yang hati-hati, misalnya “berpeluang”, bukan “pasti”.',
     exampleId: 'tiu-12',
-    steps: ['Data: 120 → 150 → 135 → 165 → 150 → 180.', 'Pola +30, −15, +30, −15, +30.', 'Berikutnya −15 → 165.'],
-    trap: 'Paling sering: memilih opsi “pasti/selalu” berlebihan atau mengabaikan sampel kecil. Eliminasi opsi paling ekstrem dulu.'
+    steps: ['Data: 120 → 150 → 135 → 165 → 150 → 180.', 'Polanya +30, −15, +30, −15, +30.', 'Berikutnya −15, jadi 165.'],
+    trap: 'Pilihan “pasti benar” sering menjadi jebakan. Jangan memilih kesimpulan yang lebih jauh dari data yang diberikan.'
   },
   {
     id: 'analitis', group: 'Verbal', title: 'Penalaran Analitis', filter: 'tiu-silogisme', official: 'Verbal — penalaran analitis',
-    radar: 'Ciri 3 detik: daftar nama/tempat/jadwal, syarat “tepat setelah”, “sebelah”, “di ujung”, “bukan”. Kamu wajib menggambar kursi/garis/tabel.',
-    flow: '[Input: syarat berderet]\n→ [Gambar slot/kursi/tabel]\n→ [Tempatkan syarat paling mengikat lebih dulu]\n   ├ posisi pasti (di tengah) → isi langsung\n   ├ “di ujung” → uji dua kemungkinan\n   └ syarat negatif → coret slot yang terlarang\n→ [Cari posisi yang sama di semua kemungkinan]\n→ [Jawab yang ditanya]',
-    protocol: 'Tanpa angka besar. Protokol cepat: singkat nama (A–E), mulai dari syarat tetap, lalu uji dua kasus. Kalau posisi yang ditanya sama di kedua kasus, itulah jawabannya. Jangan membaca ulang semua syarat dari awal.',
+    intinya: 'Gambar posisi atau urutannya. Jangan hafalkan semua syarat di kepala.',
+    radar: 'Ada nama orang, tempat, urutan, jadwal, “tepat setelah”, “di sebelah”, “di ujung”, atau “bukan”.',
+    flow: 'Ada syarat urutan/posisi\n→ gambar baris kursi atau tabel\n→ isi syarat yang paling pasti dulu\n→ coret posisi yang dilarang\n→ cek syarat yang tersisa\n→ jawab pertanyaan',
+    protocol: 'Tulis nama singkat, misalnya A–E. Mulai dari posisi yang sudah pasti atau syarat “di ujung”. Kalau ada dua kemungkinan, cari posisi yang tetap sama di kedua kemungkinan.',
     exampleId: 'tiu-49',
-    steps: ['C = kursi 3, B = kursi 4.', 'D di ujung (1 atau 5); E tidak bersebelahan dengan C → E di ujung yang bukan D.', 'A selalu di kursi 2.'],
-    trap: 'Paling sering: tidak menggambar, lupa syarat negatif, atau mencoba semua kemungkinan tanpa mengeliminasi. Coret opsi yang melanggar satu syarat saja.'
+    steps: ['C di kursi 3, B di kursi 4.', 'D di ujung (1 atau 5). E tidak bersebelahan dengan C, jadi E di ujung yang bukan D.', 'A selalu di kursi 2.'],
+    trap: 'Jangan lupa syarat “bukan” atau “tidak di ujung”. Kalau satu pilihan melanggar satu syarat, langsung coret.'
   },
   {
     id: 'figural-serial', group: 'Figural', title: 'Figural Serial', filter: 'tiu-figural', official: 'Figural — serial gambar',
-    radar: 'Ciri 3 detik: satu elemen asimetris — panah, kaki siku, titik, jumlah sisi, isi — berubah antargambar. Pilih satu elemen dulu; jangan lihat seluruh gambar.',
-    flow: '[Input: frame 1–3]\n→ [Pilih satu atribut: rotasi / cermin / posisi / jumlah / isi]\n→ [Hitung perubahannya]\n   ├ zig-zag atau jenis gambar berganti → pisahkan ganjil–genap\n   ├ bentuk berbeda tiap frame → cek rotasi/cermin\n   └ isi berganti → cek kosong/terisi\n→ [Terapkan ke frame terakhir]\n→ [Cari opsi yang melanggar paling sedikit aturan]',
-    protocol: 'Tanpa angka besar. Protokol cepat: rotasi +45°/+90°; cermin kiri–kanan vs atas–bawah; jumlah sisi/titik naik-turun; isi kosong/terisi; posisi bergeser. Periksa isi dulu, lalu arah putar.',
+    intinya: 'Lihat satu bagian gambar yang berubah dulu. Jangan melihat semuanya sekaligus.',
+    radar: 'Pilih satu tanda yang mudah dilihat: arah panah, posisi siku, jumlah titik/sisi, atau isi gambar.',
+    flow: 'Gambar 1 → 2 → 3 → ?\n→ pilih satu yang berubah: putar, cermin, geser, atau tambah\n→ tentukan caranya\n   • gambar berganti jenis atau arah? → cek selang-seling\n   • isi berganti? → cek kosong/terisi\n→ terapkan ke gambar berikutnya\n→ pilih jawaban yang cocok',
+    protocol: 'Tidak ada angka besar. Ingat: putar 45° atau 90°, cermin kiri–kanan atau atas–bawah, jumlah sisi bertambah/berkurang, isi kosong–terisi, posisi bergeser. Periksa isi dulu, lalu arah putarnya.',
     exampleId: 'tiu-21',
-    steps: ['Panah berputar +45° setiap frame.', 'Isi bergantian kosong–terisi–kosong–terisi.', 'Setelah 135° terisi → 180° kosong.'],
-    trap: 'Paling sering: menganggap cermin sama dengan rotasi, terkecoh ukuran gambar, atau berhenti di satu atribut padahal ada dua yang berubah. Buang opsi yang melanggar satu atribut.'
+    steps: ['Panah berputar +45° setiap gambar.', 'Isi bergantian kosong–terisi–kosong–terisi.', 'Setelah 135° terisi, berikutnya 180° dan kosong.'],
+    trap: 'Cermin tidak sama dengan putar. Jangan terkecoh ukuran gambar. Kalau ada 2 aturan yang berubah, pilihan jawaban harus cocok untuk dua-duanya.'
   },
   {
     id: 'figural-analogi', group: 'Figural', title: 'Figural Analogi', filter: 'tiu-figural', official: 'Figural — analogi gambar',
-    radar: 'Ciri 3 detik: A : B :: C : ?. Cari satu kata kerja hubungan. Perhatikan bentuk luar, bentuk dalam, isi, rotasi, atau posisi.',
-    flow: '[Input: A : B :: C : ?]\n→ [Bandingkan A dan B]\n   ├ tukar luar–dalam → tukar juga posisinya?\n   ├ putar → berapa derajat dan arahnya?\n   ├ cermin → kiri–kanan atau atas–bawah?\n   └ tambah/kurang atribut → berapa?\n→ [Tulis hubungan dalam satu kalimat]\n→ [Terapkan kalimat yang sama ke C]\n→ [Cari opsi yang punya semua perubahan itu]',
-    protocol: 'Tanpa angka besar. Protokol cepat: satu hubungan = satu kalimat, misalnya “cermin kiri–kanan” atau “tambah satu sisi, isi berubah”. Jika hubungannya dua atribut, opsi harus memenuhi dua-duanya. Jangan membalik arah.',
+    intinya: 'Cari perubahan dari A ke B, lalu terapkan perubahan yang sama ke C.',
+    radar: 'Bentuknya A : B :: C : ?. Bandingkan A dan B saja dulu.',
+    flow: 'A : B :: C : ?\n→ tanya: dari A ke B berubah apa?\n→ tulis jawabannya dalam 1 kalimat\n→ ubah C dengan cara yang sama\n→ cek apakah ada perubahan kedua\n→ pilih jawaban',
+    protocol: 'Perubahan yang sering: tukar luar–dalam, putar 90°, cermin kiri–kanan, tambah satu sisi, atau ubah isi. Kalau ada 2 perubahan, jawaban harus memenuhi keduanya.',
     exampleId: 'tiu-29',
-    steps: ['A → B = cermin kiri–kanan.', 'C siku diputar 90°; cerminkan kiri–kanan.', 'Hasilnya siku 270° yang bercermin.'],
-    trap: 'Paling sering: menerapkan hubungan ke arah yang salah atau menukar urutan “putar lalu cermin”. Catatan: “putar lalu cermin” tidak sama dengan “cermin lalu putar”.'
+    steps: ['A ke B: dicerminkan kiri–kanan.', 'C yang siku 90° digeser ke 270°, lalu dicerminkan kiri–kanan.', 'Hasilnya siku 270° yang bercermin.'],
+    trap: 'Jangan membalik arah perubahan. Jangan menukar urutan “putar lalu cermin” — hasilnya bisa berbeda.'
   },
   {
     id: 'matriks', group: 'Figural', title: 'Penalaran Matriks', filter: 'tiu-figural', official: 'Figural — penalaran matriks',
-    radar: 'Ciri 3 detik: kotak 3×3, cari baris/kolom yang sudah berisi dua sel. Catat bentuk luar, bentuk dalam, isi, rotasi. Jangan mulai dari diagonal.',
-    flow: '[Input: matriks 3×3]\n→ [Pilih baris dengan 2 sel terisi]\n→ [Tentukan pola baris]\n→ [Cek kolom]\n   ├ bentuk luar mengikuti baris? → tetap per baris\n   ├ bentuk dalam mengikuti kolom? → tetap per kolom\n   └ isi/rotasi berubah? → cek terpisah\n→ [Isi sel kosong]\n→ [Cocokkan opsi]',
-    protocol: 'Tanpa angka besar. Protokol cepat: hitung sisi, cek isi per baris, petakan bentuk luar dan dalam secara terpisah. Kalau dua kotak di baris sudah sama-sama terisi, pola satu baris biasanya langsung terlihat. Coret opsi yang satu atributnya salah.',
+    intinya: 'Baca baris dulu, lalu kolom. Bentuk luar dan dalam diperiksa terpisah.',
+    radar: 'Ada kotak 3×3 dengan satu sel kosong. Pilih baris yang sudah punya dua gambar.',
+    flow: 'Kotak 3×3\n→ ambil baris dengan 2 gambar terisi\n→ lihat perubahan dari kiri ke kanan\n→ cek pola yang sama di kolom\n→ isi kotak kosong\n→ cocokkan dengan pilihan',
+    protocol: 'Tidak ada angka besar. Hitung sisi/titik, lihat isi, dan bedakan bentuk luar dengan bentuk dalam. Coret pilihan yang salah satu bagiannya sudah salah.',
     exampleId: 'tiu-31',
-    steps: ['Bentuk luar tetap per baris: lingkaran, segitiga, persegi.', 'Bentuk dalam berganti per kolom: segitiga, persegi, lingkaran.', 'Sel kosong = persegi luar, lingkaran dalam.'],
-    trap: 'Paling sering: mulai dari diagonal atau mencampur atribut. Jangan terkecoh ukuran; eliminasi opsi yang bentuk luar/dalam atau isinya salah.'
+    steps: ['Bentuk luar per baris: lingkaran, segitiga, persegi.', 'Bentuk dalam per kolom: segitiga, persegi, lingkaran.', 'Sel kosong = luar persegi, dalam lingkaran.'],
+    trap: 'Jangan mulai dari diagonal. Jangan mencampur bentuk luar dan dalam. Mulai dari yang paling kelihatan.'
   }
 ];
 
@@ -3809,7 +3829,7 @@ ATURAN SUMBER (WAJIB):
 
 ATURAN MUTLAK:
 1. Dilarang menghitung dengan cara konvensional/bersusun panjang jika ada trik cepat.
-2. Pakai bahasa sehari-hari yang lugas, padat, dan langsung ke inti rumus.
+2. Pakai bahasa sehari-hari yang lugas, padat, dan langsung ke inti rumus. Jangan pakai istilah teknis tanpa menjelaskannya; bayangkan kamu menjelaskan ke teman yang baru belajar.
 3. Setiap soal/materi dibedah dengan 5 bagian berikut:
    BAGIAN 1: RADAR DETEKSI POLA (CIRI FISIK SOAL)
    - Sebut kata kunci visual yang pertama harus dilihat dalam 3 detik.
@@ -5083,18 +5103,18 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
 
   function renderSop() {
     const numberKit = [
-      ['CORET MENYILANG', 'Coret faktor yang sama antara atas dan bawah sebelum mengalikan. Contoh: 3/5 × 5/8 → 5 dicoret → 3/8.'],
-      ['PINJAM GENAP', 'Ekor 5 → pinjam 2 (35 = 70 ÷ 2). Ekor 25/75 → pinjam 4 (25 = 100 ÷ 4; 75 = 300 ÷ 4).'],
-      ['PECAH PULUHAN', 'Ekor 1–3 pecah tambah: 23 = 20 + 3. Ekor 8–9 pecah kurang: 39 = 40 − 1.'],
-      ['PEMBULATAN & SATUAN', 'Bulatkan ke 10/100 lalu koreksi (99 × 6 = 600 − 6). Cek digit terakhir opsi untuk eliminasi.']
+      ['CORET MENYILANG', 'Angka yang sama di atas dan bawah boleh dicoret sebelum dikali. Contoh: 3/5 × 5/8 → 5 dicoret → 3/8.'],
+      ['PINJAM GENAP', 'Ujung 5 → pakai 2 (35 = 70 ÷ 2). Ujung 25/75 → pakai 4 (25 = 100 ÷ 4; 75 = 300 ÷ 4).'],
+      ['PECAH PULUHAN', 'Ujung 1–3 → pecah jadi puluhan + satuan (23 = 20 + 3). Ujung 8–9 → bulatkan lalu kurang (39 = 40 − 1).'],
+      ['PEMBULATAN & SATUAN', 'Bulatkan ke 10 atau 100, lalu koreksi (99 × 6 = 600 − 6). Cek angka terakhir pilihan jawaban.']
     ].map(function (k) {
       return '<div class="sop-kit-card"><span>' + k[0] + '</span><p>' + k[1] + '</p></div>';
     }).join('');
 
     const groupLabels = {
-      Numerik: 'Numerik — hitung, deret, banding',
-      Verbal: 'Verbal — logika dan analitis',
-      Figural: 'Figural — gambar dan pola'
+      Numerik: 'Hitung, deret, dan perbandingan',
+      Verbal: 'Logika dan analisis',
+      Figural: 'Gambar dan pola'
     };
     let cardIndex = 0;
 
@@ -5118,11 +5138,12 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
           '<span class="sop-arrow" aria-hidden="true">＋</span>' +
         '</summary>' +
         '<div class="sop-body">' +
-          '<div class="sop-part"><div class="sop-label">BAGIAN 1 — RADAR DETEKSI POLA <span>(CIRI FISIK SOAL)</span></div><p class="sop-text">' + esc(s.radar) + '</p></div>' +
-          '<div class="sop-part"><div class="sop-label">BAGIAN 2 — DIAGRAM ALUR PANAH <span>(SOP EKSEKUSI PASTI)</span></div><pre class="sop-flow">' + esc(s.flow) + '</pre></div>' +
-          '<div class="sop-part"><div class="sop-label">BAGIAN 3 — PROTOKOL ANGKA RAKSASA <span>(PERKALIAN &amp; PEMBAGIAN TINGGI)</span></div><p class="sop-text">' + esc(s.protocol) + '</p></div>' +
-          '<div class="sop-part"><div class="sop-label">BAGIAN 4 — CONTOH SOAL &amp; EKSEKUSI KILAT <span>(&lt; 30 DETIK)</span></div>' + example + '<p class="sop-steps-title">Eksekusi kilat:</p><ol class="sop-steps">' + s.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol></div>' +
-          '<div class="sop-part"><div class="sop-label">BAGIAN 5 — JEBAKAN BKN &amp; TRIK ELIMINASI OPSI</div><p class="sop-text">' + esc(s.trap) + '</p></div>' +
+          (s.intinya ? '<p class="sop-intinya"><strong>Intinya:</strong> ' + esc(s.intinya) + '</p>' : '') +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 1 — RADAR DETEKSI POLA <span>(ciri yang langsung terlihat di soal)</span></div><p class="sop-text">' + esc(s.radar) + '</p></div>' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 2 — DIAGRAM ALUR PANAH <span>(urutan langkah kerja)</span></div><pre class="sop-flow">' + esc(s.flow) + '</pre></div>' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 3 — PROTOKOL ANGKA RAKSASA <span>(trik hitung cepat)</span></div><p class="sop-text">' + esc(s.protocol) + '</p></div>' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 4 — CONTOH SOAL &amp; EKSEKUSI KILAT <span>(contoh + cara kerja di bawah 30 detik)</span></div>' + example + '<p class="sop-steps-title">Cara kerjanya:</p><ol class="sop-steps">' + s.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol></div>' +
+          '<div class="sop-part"><div class="sop-label">BAGIAN 5 — JEBAKAN BKN &amp; TRIK ELIMINASI OPSI <span>(kesalahan umum + cara coret jawaban)</span></div><p class="sop-text">' + esc(s.trap) + '</p></div>' +
           '<div class="sop-card-foot"><button type="button" class="btn btn-primary btn-sm" data-action="jump-drill" data-filter="' + s.filter + '">Drill pola ini →</button><span class="hint">Latihan orisinal · bukan soal resmi BKN.</span></div>' +
         '</div>' +
       '</details>';
@@ -5145,12 +5166,20 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
       '</details>' +
     '</section>';
 
-    return '<section class="page-head"><div><span class="kicker">SOP RUMUS PASTI TIU</span><h1 class="page-title">Satu soal, lima langkah, target &lt;30 detik.</h1><p class="page-desc">Kerangka latihan praktis TIU: radar pola, alur eksekusi, protokol angka, contoh HOTS orisinal, dan trik eliminasi. Aspek mengacu kisi resmi 2026 — bukan soal resmi BKN.</p></div>' +
+    return '<section class="page-head"><div><span class="kicker">SOP RUMUS PASTI TIU</span><h1 class="page-title">Cara gampang mengerjakan TIU: 5 langkah, target di bawah 30 detik.</h1><p class="page-desc">Pilih satu pola di bawah. Tiap kartu menjelaskan ciri soalnya, urutan langkahnya, trik hitungnya, contoh soal, dan jebakan pilihan jawaban — semuanya pakai bahasa sehari-hari. Aspek mengacu kisi resmi 2026; contohnya latihan orisinal, bukan soal resmi BKN.</p></div>' +
         '<div class="page-actions"><a class="btn btn-ghost btn-sm" href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer">Simulasi resmi CAT BKN ↗</a></div></section>' +
-      '<div class="notice"><strong>Batas resmi:</strong> BKN tidak mempublikasikan bank soal; simulasi resmi CAT BKN pun tidak berisi substansi soal ujian. Semua contoh di sini adalah latihan orisinal. Label “jebakan BKN” berarti jebakan umum pada tipe soal, bukan data internal BKN.</div>' +
-      '<div class="sop-kit">' + numberKit + '</div>' +
+      '<div class="notice"><strong>Ini latihan mandiri, bukan soal resmi.</strong> BKN tidak membagikan bank soal; simulasi resmi CAT BKN juga hanya untuk mengenal aplikasi. Sebutan “jebakan BKN” di sini artinya jebakan yang umum ada di tipe soal, bukan bocoran.</div>' +
+      '<div class="sop-guide panel"><strong>Cara baca halaman ini</strong><ul>' +
+        '<li>Klik judul kartu untuk membuka penjelasannya.</li>' +
+        '<li><b>Bagian 1</b> = ciri soal yang langsung kelihatan.</li>' +
+        '<li><b>Bagian 2</b> = urutan langkah kerjanya.</li>' +
+        '<li><b>Bagian 3</b> = trik hitung cepat.</li>' +
+        '<li><b>Bagian 4</b> = contoh soal + cara selesaikan.</li>' +
+        '<li><b>Bagian 5</b> = kesalahan umum + cara mencoret pilihan.</li>' +
+      '</ul></div>' +
+      '<section class="sop-kit-section"><div class="section-head"><div><span class="kicker">TRIK HITUNG DASAR</span><h2>Empat cara cepat yang sering dipakai</h2></div></div><div class="sop-kit">' + numberKit + '</div></section>' +
       groups +
-      '<div class="notice amber"><strong>Istilah:</strong> “Pola Angka dalam Kotak” tidak tercantum sebagai nama aspek resmi; itu variasi latihan numerik. Prinsipnya ada di kartu Deret Angka, Berhitung, dan Perbandingan Kuantitatif.</div>' +
+      '<div class="notice amber"><strong>Catatan:</strong> “Pola Angka dalam Kotak” bukan nama aspek resmi; itu variasi latihan dari kemampuan numerik. Cara mengerjakannya ada di kartu Deret Angka, Berhitung, dan Perbandingan Kuantitatif.</div>' +
       promptBlock +
       '<div class="sop-footer-note"><strong>Acuan resmi:</strong> KepmenPANRB 674/2026 · <a href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer">Simulasi CAT BKN</a> · <a href="https://cat.bkn.go.id/faq?page=20" target="_blank" rel="noopener noreferrer">FAQ CAT BKN</a> · <button type="button" class="link-btn" data-action="tab" data-tab="pola">Daftar sumber lengkap →</button></div>';
   }
@@ -5572,6 +5601,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
 
   
 
+  
   
   </script>
 </body>
