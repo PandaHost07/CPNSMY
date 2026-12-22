@@ -1,0 +1,6 @@
+# File media lokal, bukan bagian aplikasi web
+*.mp4
+
+# Lokal/vercel
+.vercel
+node_modules/

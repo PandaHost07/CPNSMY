@@ -1,0 +1,163 @@
+# CPNS Speed Lab + HOTS Lab 2026
+
+Satu aplikasi belajar SKD CPNS offline untuk dibuka di Chrome/Edge. **Cukup buka `index.html`** — di dalamnya ada dua mode yang bisa diakses dari satu halaman:
+
+| Mode | Isi | Akses |
+|---|---|---|
+| **CPNS Speed Lab** | 122 soal (TWK 25, TIU 73, TKP 24), 20 kategori, soal figural SVG, tema Nyaman Mata | Menu **Dashboard / TWK / TIU / TKP / Trik Kilat / Statistik** |
+| **CPNS HOTS Lab 2026** | 125 soal HOTS (TWK 30, TIU 50, TKP 45), roadmap 6 minggu, drill trik licik, simulasi CAT BKN 110 soal, bank pola, import JSON | Menu **HOTS Lab** di kanan atas (`index.html#/hots`) |
+
+`index.html` sudah mandiri (CSS, JavaScript, Speed Lab, HOTS Lab, dan gambar SVG semuanya tertanam di file itu). Tidak perlu instalasi, akun, atau internet. File `latihan-cpns.html` tetap disimpan sebagai salinan mandiri mode HOTS, sedangkan folder `js/` dan `css/` adalah sumber Speed Lab — semuanya opsional untuk dibuka.
+
+- **Speed Lab:** `index.html#/`, `index.html#/twk`, `index.html#/tiu`, `index.html#/tkp`, `index.html#/trik`, `index.html#/statistik`.
+- **HOTS Lab:** klik menu **HOTS Lab** atau buka `index.html#/hots`. Tombol **← Speed Lab** di kiri bawah mengembalikan ke mode Speed Lab.
+- Progres kedua mode tersimpan di browser yang sama (localStorage). Reload halaman tetap berada di mode yang sedang dibuka.
+
+---
+
+## A. Mode CPNS Speed Lab
+
+Latihan SKD CPNS per kategori: soal, timer, pembahasan "cara cepat", halaman **Trik Kilat**, dan pengaturan **Nyaman Mata**.
+
+### Isi
+
+Total **122 soal** dalam **20 kategori**.
+
+| Subtes | Fokus | Kategori | Soal |
+|---|---|---|---|
+| **TWK** | Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, nasionalisme–integritas–bela negara, Bahasa Indonesia | 5 | 25 |
+| **TIU** | Deret angka & huruf, hitungan cepat, perbandingan kuantitatif, silogisme, penalaran analitis, figural | 9 | 73 |
+| **TKP** | Pelayanan publik, jejaring kerja, sosial budaya, profesionalisme, anti-radikalisme, integritas | 6 | 24 |
+| | | **20** | **122** |
+
+### Fitur
+
+- Latihan per kategori, opsi jawaban diacak, timer per soal, dan **Ulangi yang belum tepat**.
+- Pembahasan + kotak **Trik Kilat** di setiap soal.
+- TKP memakai skor 1–5 per opsi; skor semua opsi tampil setelah menjawab.
+- Halaman **Trik Kilat** (strategi umum + catatan trik semua kategori) dan **Statistik**.
+- Menu **👁️ Nyaman**: tema Terang/Hangat/Gelap, ukuran teks 90–130%, kurangi animasi, mode fokus, serta pengingat istirahat **Pomodoro 25/5** dan **20-20-20**.
+- Pintasan keyboard: `1–5` memilih opsi, `Enter` lanjut setelah menjawab.
+
+### Saran memakai layar dengan nyaman
+
+1. Samakan kecerahan layar dengan kondisi ruangan.
+2. Jarak layar ±50–70 cm; posisi atas layar sejajar mata.
+3. Pilih tema Hangat atau Gelap saat malam/ruangan redup, dan nyalakan Mode fokus saat mengerjakan soal.
+4. Berkedip, minum air, berdiri, dan pandang jauh setiap 25–30 menit. Kalau mata sering perih/berair/pusing, periksa ke dokter mata.
+
+---
+
+## B. Mode CPNS HOTS Lab 2026
+
+Aplikasi latihan HOTS dengan bank soal lebih besar, roadmap, simulasi CAT, dan import soal dari hasil riset AI.
+
+### Cara membuka
+
+1. Buka `index.html`.
+2. Klik menu **HOTS Lab** di kanan atas, atau langsung buka `index.html#/hots`.
+3. HOTS Lab tampil penuh satu layar. Tombol **← Speed Lab** di kiri bawah untuk kembali.
+4. Semua bank soal, gambar figural, sumber, dan data belajar ada di dalam file. Progres, statistik, dan bank tambahan tersimpan di browser.
+
+### Isi bank soal
+
+Total **125 soal HOTS**:
+
+- **TWK (30):** Pancasila (5), UUD 1945 (5), NKRI & Bhinneka Tunggal Ika (5), Nasionalisme & Bela Negara (5), Integritas (5), Bahasa Indonesia (5).
+- **TIU (50):** Deret Angka (11), Hitung Cepat (8), Perbandingan Kuantitatif (5), Silogisme (4), Penalaran Induktif (2), Penalaran Analitis (3), Figural Serial (7), Figural Analogi (5), Penalaran Matriks (5). Termasuk 15 soal bertanda `tiu-operasi` (operasi + − × ÷).
+- **TKP (45):** Pelayanan Publik (8), Jejaring Kerja (7), Sosial Budaya (7), Adaptasi TIK (8), Profesionalisme (8), Antiradikalisme (7).
+
+Setiap soal punya: kunci/nilai, pembahasan, **Cara Biasa**, **Trik Licik (<20 detik)**, dan label pola.
+
+Semua tambahan TWK/TKP digabung ke bank yang sama di dalam aplikasi; tidak ada file soal terpisah.
+
+### Fitur
+
+- **Dashboard & Roadmap 6 Minggu** — 42 checklist harian (6 minggu × 7 hari), progres per minggu, total progres, dan reset roadmap.
+- **Mode Drill Celah Cepat** — 14 chip filter: Semua Soal + 6 filter utama (TIU Deret, TIU Hitung Cepat, TIU Silogisme & Analitis, TIU Figural SVG, TKP Skor 5, TWK Penalaran) + 7 filter tambahan (TIU Pola Operasi (+ − × ÷), Perbandingan Kuantitatif, Penalaran Induktif, Pilar Negara, Nasionalisme/Integritas/Bela Negara, Bahasa Indonesia, Adaptasi TIK).
+- **Timer per soal** — berjalan saat soal tampil; setelah dijawab muncul penanda cepat jika **<30 detik** (Kilat <20 dtk / Cepat <30 dtk).
+- **Tombol "Bongkar Trik Licik (< 20 Detik)"** — membandingkan **Cara Biasa** vs **Trik Licik** untuk setiap soal di Mode Drill. Di Simulasi CAT, trik sengaja disembunyikan selama ujian dan baru muncul di review hasil.
+- **Skor BKN** — TWK/TIU benar +5, salah/kosong 0; TKP menampilkan bobot 1–5 di semua opsi setelah dijawab dan menandai opsi terbaik.
+- **Simulasi CAT BKN** — semua subtes dalam satu sesi (diacak di dalam tiap subtes lalu diurutkan TWK → TIU → TKP seperti SKD), timer hitung mundur, navigasi nomor **merah = belum dijawab** dan **hijau = sudah dijawab**, jawaban bisa diubah, selesai otomatis saat waktu habis, lalu skor per subtes + review lengkap.
+  - Bank 125 soal → simulasi penuh **110 soal · 100 menit** dengan kuota **TWK 30 / TIU 35 / TKP 45**. Karena bank TIU berisi 50 soal, simulasi memilih 35 soal TIU secara acak; soal TIU lainnya tetap bisa dilatih di Mode Drill.
+  - Hasil simulasi menampilkan skor per subtes dan perbandingan dengan ambang batas resmi 2026: **TWK 65, TIU 80, TKP 166**.
+- **Bank Pola FR & Trik Licik** — 37 kartu ringkasan pola + trik per subtes, termasuk perubahan kisi-kisi 2026 dan 10 sumber riset.
+- **Panduan Pola Gambar & Pola Operasi (+ − × ÷)** — 11 kartu baru: 4 lapis membaca gambar, 6 mesin pola serial, analogi, matriks 9 kotak, rotasi vs pencerminan, serta peta tambah/kurang, kali/bagi, kombinasi (×2−3, ÷2+8, +6×2), urutan operasi, dan kapan berhenti menghitung untuk eliminasi.
+- **Soal figural & operasi baru** — 17 soal figural (serial, analogi, penalaran matriks) dengan rotasi, pencerminan, pergantian isi, siklus berulang, dua deret selang-seling, bentuk bersarang, dan matriks multi-atribut; 15 soal operasi hitung campuran yang bisa di-drill lewat filter **TIU Pola Operasi (+ − × ÷)**.
+- **+ Tambah Bank Soal (Paste JSON)** — tempel bank soal baru dari hasil riset AI; langsung masuk ke filter drill dan simulasi. Tersedia tombol **Copy Prompt Riset Soal Baru**, **Isi Contoh JSON**, validasi, deteksi duplikat, dan hapus bank tambahan.
+- **Penyimpanan lokal** — progres roadmap, statistik drill, riwayat simulasi, dan bank tambahan tersimpan di browser.
+- **Pintasan keyboard** — angka `1–5` menjawab opsi di drill/simulasi, panah kiri/kanan untuk pindah nomor saat simulasi, `Enter` untuk lanjut di drill.
+
+### Format JSON untuk bank soal tambahan
+
+Bentuk yang diterima: `{ "questions": [ ... ] }` atau array soal langsung. Field wajib per soal:
+
+```json
+{
+  "subtes": "TIU",
+  "topic": "Deret Angka",
+  "level": "HOTS",
+  "tags": ["tiu-deret"],
+  "q": "1, 4, 10, 22, 46, ...",
+  "options": ["82", "90", "94", "98", "106"],
+  "answer": 2,
+  "explain": "Polanya ×2 lalu +2 ...",
+  "biasa": "Hitung selisih antarsuku, lalu cari pola.",
+  "licik": "Kalau angka hampir dua kali lipat, cek ×2+2.",
+  "pola": "Deret dengan operasi ×2 lalu tambah konstanta."
+}
+```
+
+- `answer` = indeks opsi benar (0–4) untuk TWK/TIU.
+- TKP: ganti `answer` dengan `scores` berisi **5 angka unik 1–5** sejajar dengan `options` (5 = opsi paling ideal).
+- `options` harus tepat 5. `explain`, `biasa`, `licik`, dan `pola` wajib diisi.
+- Tag TWK: `twk-penalaran`, `twk-pilar`, `twk-nasional`, `twk-bahasa`.
+- Tag TIU: `tiu-deret`, `tiu-hitung`, `tiu-operasi`, `tiu-perbandingan`, `tiu-silogisme`, `tiu-figural`, `tiu-induktif`.
+- Tag TKP: `tkp-skor5`, `tkp-pelayanan`, `tkp-jejaring`, `tkp-sosial`, `tkp-tik`, `tkp-profesional`, `tkp-antirad`.
+- Opsional: `figure` (markup SVG/HTML gambar soal). Opsi figural bisa berupa 5 string SVG. Script/iframe/event handler dibersihkan saat import.
+- Tag dan topic yang tidak dikenali akan diinferensi bila memungkinkan; bank yang tidak valid ditolak dengan pesan kesalahan.
+
+Contoh lengkap ada di tombol **Isi Contoh JSON** di dalam modal import.
+
+### Acuan riset
+
+Disusun dari pencarian web pada **15 Desember 2026**:
+
+- **KepmenPANRB 674/2026** — [JDIH Kementerian PANRB](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140): format SKD 110 soal (TWK 30, TIU 35, TKP 45), 100 menit, penilaian, dan ambang batas 2026.
+- [detikEdu — SKD CPNS 2026: Durasi, Materi, Jumlah Soal, dan Pembobotan](https://www.detik.com/edu/detikpedia/d-8781715/skd-cpns-2026-durasi-materi-jumlah-soal-dan-pembobotan): rincian materi TWK/TIU/TKP 2026 termasuk TIK.
+- [Kompas.com — Daftar Materi SKD CPNS 2026 Resmi Diumumkan](https://www.kompas.com/tren/read/2026/11/26/130000365/daftar-materi-skd-cpns-2026-resmi-diumumkan-apa-saja-isinya-): rumusan aspek terbaru.
+- [Ambis.id — Fakta SKD CPNS: Format, Nilai, dan Ambang Batas 2021–2026](https://ambis.id/fakta/skd-cpns): tabel nilai ambang batas dan perubahan tahun.
+- [BKN — Buku Panduan Penggunaan Aplikasi CAT (PDF)](https://www.bkn.go.id/wp-content/uploads/2020/05/2.-Buku-Panduan-utk-Panitia-Instansi-v2.pdf): warna navigasi nomor soal.
+- [Berita DIY — FR SKD CPNS Hari 1 hingga 6 Oktober 2024](https://beritadiy.pikiran-rakyat.com/citizen/pr-708695053/fr-skd-cpns-hari-1-hingga-6-di-oktober-2024-ini-field-report-soal-bocoran-skd-twk-tiu-dan-tkp-yang-keluar?page=all): rangkuman field report peserta.
+- [Tribun Jatim — Kisi-kisi dan Pembahasan Soal TIU Deret Angka dan Verbal Analogi](https://jatim.tribunnews.com/2024/10/01/kisi-kisi-dan-pembahasan-soal-tiu-deret-angka-dan-verbal-analogi-paling-sulit-dalam-skd-cpns-2024?page=all): contoh pola deret angka 2024.
+- [Kompasiana — Bocoran Soal TIU Numerik CPNS 2025 yang Sering Muncul](https://www.kompasiana.com/jiansafitri2898/68ae7dccc925c45b74762e82/terbongkar-bocoran-soal-tiu-numerik-cpns-2025-yang-sering-muncul?page=all): artikel komunitas untuk petunjuk pola.
+- [AyoJakarta — Strategi Figural dan Figural 9 Kotak](https://www.ayojakarta.com/news/0315403/pasti-keluar-di-tiu-ini-strategi-jitu-mengerjakan-soal-figural-dan-figural-9-kotak-yang-sering-muncul-dalam-skd-cpns-2024): tips eliminasi figural dari FR.
+- [Tribun Timur — Kisi-kisi Soal SKD Berubah di CPNS 2026](https://makassar.tribunnews.com/news/1859694/kisi-kisi-soal-skd-berubah-di-cpns-2026-ini-perbedaannya-dibanding-cpns-2024): ringkasan perubahan penalaran induktif, matriks, dan TIK.
+
+**Catatan:** FR (field report) adalah laporan peserta di media/portal, bukan soal resmi atau bocoran. Pola FR digunakan untuk mengenali kecenderungan, bukan menjamin soal keluar. Kisi-kisi resmi tetap mengacu pada KepmenPANRB terbaru. Aplikasi ini alat latihan mandiri, bukan simulasi resmi CAT BKN.
+
+---
+
+## Struktur file
+
+```
+index.html            APLIKASI UTAMA — Speed Lab + HOTS Lab (satu file mandiri)
+latihan-cpns.html     Salinan mandiri mode HOTS Lab 2026 (opsional/backup)
+README.md             Panduan ini
+css/style.css         Sumber tampilan Speed Lab (opsional; index sudah inline)
+js/figural.js         Sumber generator gambar figural SVG Speed Lab
+js/data-twk.js        Sumber bank soal TWK Speed Lab
+js/data-tiu.js        Sumber bank soal TIU Speed Lab
+js/data-tkp.js        Sumber bank soal TKP Speed Lab
+js/app.js             Sumber logika Speed Lab
+```
+
+- `index.html` sudah berisi seluruh aset Speed Lab dan HOTS Lab, jadi cukup file itu yang dibuka. Folder `js/` dan `css/` disimpan sebagai sumber; jika mengubah sumber, `index.html` tidak otomatis berubah.
+- `latihan-cpns.html` bisa tetap dipakai sebagai versi mandiri mode HOTS, misalnya untuk mencoba HOTS Lab tanpa mode Speed Lab.
+
+## Catatan penting
+
+- Kisi-kisi dan ambang batas resmi bisa berubah; selalu cek pengumuman BKN/instansi tahun berjalan.
+- Kedua mode adalah media latihan mandiri, **bukan** simulasi resmi CAT BKN dan tidak berisi soal bocoran.
+- Kunci TKP adalah interpretasi prinsip pelayanan/profesionalisme yang umum dipakai, bukan kunci resmi dari lembaga.
+- Semua gambar figural dibuat dengan SVG lokal, jadi tetap tampil tanpa internet.
