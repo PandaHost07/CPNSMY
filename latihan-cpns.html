@@ -14,6 +14,7 @@
 
 
 
+
 :root {
   --bg: #070b14;
   --bg-2: #0c1322;
@@ -1276,6 +1277,23 @@ body.modal-open { overflow: hidden; }
   .peta-card { padding: 14px; }
 }
 
+
+/* ============================ Rumus angka raksasa & contoh peta ============================ */
+.rumus-section { margin-top: 30px; }
+.rumus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.rumus-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025); }
+.rumus-card h3 { margin: 0; color: var(--text); font-size: 14.5px; line-height: 1.3; }
+.rumus-when { margin: 0; color: var(--dim); font-size: 11.5px; line-height: 1.55; }
+.rumus-when b { color: var(--amber); font-weight: 700; }
+.rumus-how { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.rumus-example { margin: 4px 0 0; padding: 9px 11px; border: 1px solid rgba(94, 234, 212, .16); border-radius: 10px; background: rgba(94, 234, 212, .06); color: var(--text); font-family: var(--mono); font-size: 11.5px; line-height: 1.55; white-space: pre-line; }
+.peta-example { padding: 8px 10px; border: 1px dashed rgba(94, 234, 212, .25); border-radius: 10px; background: rgba(94, 234, 212, .04); }
+.peta-example .peta-label { color: var(--accent); }
+.peta-example p { color: var(--text); font-size: 12px; }
+@media (max-width: 900px) {
+  .rumus-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 1080px) {
   .week-list { grid-template-columns: 1fr; }
   .sim-layout { grid-template-columns: 1fr; }
@@ -1413,6 +1431,7 @@ body.modal-open { overflow: hidden; }
   
   
   
+  
   </style>
 </head>
 <body>
@@ -1425,6 +1444,7 @@ body.modal-open { overflow: hidden; }
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+
 
 
 
@@ -3558,6 +3578,95 @@ const PETA_CARI = {
   ]
 };
 
+const ANGKA_RAKSASA = [
+  {
+    title: 'Persen → pecahan',
+    when: 'Ada persen yang bukan 10/25/50.',
+    how: '12,5% = 1/8 · 25% = 1/4 · 33⅓% = 1/3 · 37,5% = 3/8 · 62,5% = 5/8 · 75% = 3/4 · 87,5% = 7/8. Ganti persennya dengan pecahan, lalu kalikan.',
+    example: '37,5% × 640 = 3/8 × 640 = 240.'
+  },
+  {
+    title: 'Kali 5, 25, 125 — pinjam 2/4/8',
+    when: 'Angka pengali berakhiran 5, 25, atau 125.',
+    how: '×5 = ×10 ÷ 2. ×25 = ×100 ÷ 4. ×125 = ×1000 ÷ 8. Kerjakan angka yang mudah dulu.',
+    example: '35 × 14 = 70 × 7 = 490. 25 × 48 = 100 × 12 = 1.200.'
+  },
+  {
+    title: 'Bagi 5, 25, 0,5, 0,25',
+    when: 'Ada pembagian dengan 5, 25, atau desimal 0,5/0,25.',
+    how: '÷5 = ×2 ÷10. ÷25 = ×4 ÷100. ÷0,5 = ×2. ÷0,25 = ×4.',
+    example: '18 ÷ 0,25 = 18 × 4 = 72.'
+  },
+  {
+    title: 'Ekor 8–9 — bulatkan lalu koreksi',
+    when: 'Angka pengali berakhiran 8 atau 9.',
+    how: 'Bulatkan ke puluhan terdekat: 39 = 40 − 1, 99 = 100 − 1. Kalikan angka bulatnya lalu kurangi koreksinya.',
+    example: '39 × 24 = 40×24 − 24 = 960 − 24 = 936. 99 × 6 = 600 − 6 = 594.'
+  },
+  {
+    title: 'Ekor 1–3 — pecah puluhan + satuan',
+    when: 'Angka pengali berakhiran 1–3, apalagi di atas 20.',
+    how: 'Pecah menjadi puluhan + satuan: 23 = 20 + 3. Kalikan masing-masing, lalu jumlahkan.',
+    example: '23 × 16 = 20×16 + 3×16 = 320 + 48 = 368.'
+  },
+  {
+    title: 'Diskon & pajak bertingkat — pakai faktor',
+    when: 'Ada “diskon … lalu pajak …” atau diskon bertingkat.',
+    how: 'Diskon 20% → ×0,8. Pajak 10% → ×1,1. Kerjakan berurutan; jangan dijumlahkan.',
+    example: '250.000 × 0,8 × 1,1 = 220.000. Bukan 250.000 × 0,7.'
+  },
+  {
+    title: 'Coret menyilang (pecahan)',
+    when: 'Ada perkalian atau pembagian pecahan/desimal yang bisa dipecah.',
+    how: 'Coret faktor yang sama antara pembilang dan penyebut sebelum mengalikan. Bagi pecahan = kalikan kebalikannya.',
+    example: '3/5 × 5/8 = 3/8.  3/5 ÷ 3/4 = 3/5 × 4/3 = 4/5.'
+  },
+  {
+    title: 'Cek angka terakhir (satuan)',
+    when: 'Pilihan jawaban angkanya mirip atau hasil perkalian besar.',
+    how: 'Hitung hanya angka satuannya untuk membuang opsi, lalu cek kira-kira besarannya. Contoh: 39×24 → 9×4 = 36, angka terakhir 6.',
+    example: '39 × 24: pilihan berakhiran 5 atau 7 langsung dicoret sebelum menghitung penuh.'
+  },
+  {
+    title: 'Rata-rata → jumlah',
+    when: 'Ada kata rata-rata, jumlah, median, atau selisih data.',
+    how: 'Jumlah = rata-rata × banyak data. Mencari rata-rata sisa: kurangi jumlah total dengan yang diketahui, lalu bagi sisanya.',
+    example: 'Rata-rata 3 bilangan 24 → jumlah 72. Median 26 → sisa 46; kalau selisihnya 12 → terkecil 17.'
+  },
+  {
+    title: 'Kotak angka — angka tengah dari angka sekeliling',
+    when: 'Angka disusun dalam kotak dan ada satu angka tengah.',
+    how: 'Coba tambah, kurang, kali, atau bagi angka di sekeliling untuk mencapai angka tengah. Mulai dari operasi yang paling sederhana.',
+    example: 'Angka sekeliling 4, 6, 2, 3; coba (4+6)×(3−2) = 10 — cocokkan dengan angka tengah.'
+  }
+];
+
+const PETA_CONTOH = {
+  'Pancasila': 'Warga berbeda pendapat soal pos ronda lalu diajak musyawarah → cocok dengan sila keempat.',
+  'UUD 1945': 'Perda dianggap melanggar UU → diuji ke Mahkamah Agung.',
+  'NKRI & Bhinneka Tunggal Ika': 'Warga menolak upacara adat suku lain → pilih ajakan dialog, bukan larangan.',
+  'Nasionalisme': 'Ada ajakan menyebar kebencian pada suku lain → pilih yang memverifikasi dan menjaga persatuan.',
+  'Integritas': 'Warga memberi hadiah saat berkasnya sedang diproses → pilih tolak dengan sopan dan laporkan.',
+  'Bela Negara': 'Guru mengajak siswa memeriksa hoaks → bentuk bela negara nonmiliter.',
+  'Bahasa Indonesia': '“Kepada Bapak dimohon hadir” → “Bapak dimohon hadir” (hemat kata).',
+  'Deret Angka': '5, 7, 11, 19, 35 → ×2−3; berikutnya 67.',
+  'Berhitung': '37,5% dari 640 → 3/8 × 640 = 240.',
+  'Perbandingan Kuantitatif': 'Rata-rata 3 bilangan 24 → jumlah 72; median 26 → sisa 46.',
+  'Soal Cerita': 'Pompa 20 menit dan 30 menit → laju 30+20; waktu 600 ÷ 50 = 12 menit.',
+  'Silogisme': 'Semua A adalah B; sebagian C adalah A → sebagian C pasti B.',
+  'Penalaran Induktif': 'Tren 120, 150, 135, 165, 150, 180 → lanjut 165.',
+  'Penalaran Analitis': 'C di kursi 3, B di kursi 4, D di ujung → A pasti di kursi 2.',
+  'Figural Serial': 'Panah berputar 45°, isi bergantian → 135° terisi, berikutnya 180° kosong.',
+  'Figural Analogi': 'Lingkaran luar + segitiga dalam ditukar → segitiga luar + lingkaran dalam.',
+  'Penalaran Matriks': 'Bentuk luar tetap per baris, dalam per kolom → sel kosong: persegi luar, lingkaran dalam.',
+  'Pelayanan Publik': 'Warga mengeluh berkas terhambat → dengar, bantu, jelaskan prosedur.',
+  'Jejaring Kerja': 'Unit lain belum membalas → datang, jelaskan kebutuhan, tawarkan bantuan.',
+  'Sosial Budaya': 'Warga menolak adat tetangga → dialog dan hormati; jangan memaksa.',
+  'Adaptasi TIK': 'Tim belum paham aplikasi baru → ajak belajar, verifikasi data, jaga privasi.',
+  'Profesionalisme': 'Salah input laporan → akui, koreksi, komunikasikan ke atasan.',
+  'Antiradikalisme': 'Grup tertutup mengajak kekerasan → jangan sebar, laporkan.'
+};
+
 const ROADMAP = [
   {
     week: 1, title: 'Fondasi & Diagnostik', focus: 'TWK pilar negara • TIU numerik dasar',
@@ -5238,6 +5347,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
           '<div class="peta-row"><span class="peta-label">PERTAMA LIHAT</span><p>' + esc(item.first) + '</p></div>' +
           '<div class="peta-row"><span class="peta-label">CARI DI SINI</span><p>' + esc(item.where) + '</p></div>' +
           '<div class="peta-row"><span class="peta-label">CARA PUTUSKAN</span><p>' + esc(item.how) + '</p></div>' +
+          (PETA_CONTOH[item.title] ? '<div class="peta-row peta-example"><span class="peta-label">CONTOH CEPAT</span><p>' + esc(PETA_CONTOH[item.title]) + '</p></div>' : '') +
           '<div class="peta-card-foot"><button type="button" class="btn btn-ghost btn-xs" data-action="jump-drill" data-filter="' + esc(item.filter) + '">Latihan sejenis →</button></div>' +
         '</article>';
       }).join('');
@@ -5716,6 +5826,13 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
     ].map(function (k) {
       return '<div class="sop-kit-card"><span>' + k[0] + '</span><p>' + k[1] + '</p></div>';
     }).join('');
+    const angkaRaksasa = ANGKA_RAKSASA.map(function (r) {
+      return '<article class="rumus-card"><h3>' + esc(r.title) + '</h3>' +
+        '<p class="rumus-when"><b>Kapan:</b> ' + esc(r.when) + '</p>' +
+        '<p class="rumus-how">' + esc(r.how) + '</p>' +
+        '<p class="rumus-example">' + esc(r.example) + '</p>' +
+      '</article>';
+    }).join('');
 
     const groupLabels = {
       Numerik: 'Hitung, deret, dan perbandingan',
@@ -5784,6 +5901,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
         '<li><b>Bagian 5</b> = kesalahan umum + cara mencoret pilihan.</li>' +
       '</ul></div>' +
       '<section class="sop-kit-section"><div class="section-head"><div><span class="kicker">TRIK HITUNG DASAR</span><h2>Empat cara cepat yang sering dipakai</h2></div></div><div class="sop-kit">' + numberKit + '</div></section>' +
+      '<section class="rumus-section"><div class="section-head"><div><span class="kicker">ANGKA RAKSASA · 10 RUMUS PENYEDERHANAAN</span><h2>Hitung besar? Pecah dulu, jangan hitung mentah.</h2><p class="section-sub">Tambahan untuk bagian “Protokol Angka Raksasa”. Semua contoh bisa dikerjakan tanpa kalkulator.</p></div><div class="page-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="jump-drill" data-filter="tiu-hitung">Drill TIU Hitung Cepat</button><button type="button" class="btn btn-ghost btn-sm" data-action="jump-drill" data-filter="tiu-operasi">Drill TIU Pola Operasi</button></div></div><div class="rumus-grid">' + angkaRaksasa + '</div></section>' +
       groups +
       '<div class="notice amber"><strong>Catatan:</strong> “Pola Angka dalam Kotak” bukan nama aspek resmi; itu variasi latihan dari kemampuan numerik. Cara mengerjakannya ada di kartu Deret Angka, Berhitung, dan Perbandingan Kuantitatif.</div>' +
       promptBlock +
@@ -6239,6 +6357,7 @@ Untuk TKP, ganti "answer" dengan "scores": [5,4,3,1,2] (contoh; sesuaikan dengan
 
   
 
+  
   
   
   
